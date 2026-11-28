@@ -1,115 +1,205 @@
 ---
-date: 2026-04-10
-description: Scopri come implementare un gestore di redazione personalizzato in Java
-  per GroupDocs.Redaction, applicare le politiche di redazione, i callback e la redazione
-  assistita dall'IA nelle tue applicazioni Java.
+date: 2026-11-28
+description: Scopri come implementare un gestore di redazione personalizzato java
+  per GroupDocs.Redaction, applicare politiche, callback e redazione assistita da
+  AI nelle applicazioni Java.
 keywords:
 - custom redaction handler java
 - groupdocs redaction java
-- redaction policies java
-title: Gestore personalizzato di redazione Java per GroupDocs.Redaction
+- java redaction handler
+- custom redaction java
+lastmod: 2026-11-28
+og_description: Implementa un gestore di redazione personalizzato java per GroupDocs.Redaction,
+  integra servizi esterni e utilizza la redazione assistita da AI. Segui istruzioni
+  passo‑passo e le migliori pratiche.
+og_image_alt: Guide showing Java code and GroupDocs.Redaction workflow for custom
+  redaction handler
+og_title: Come implementare un gestore di redazione personalizzato java con GroupDocs
+schemas:
+- author: GroupDocs
+  dateModified: '2026-11-28'
+  description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  headline: How to implement a custom redaction handler java with GroupDocs
+  type: TechArticle
+- description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  name: How to implement a custom redaction handler java with GroupDocs
+  steps:
+  - name: Check `info.getText()` against a proprietary regular expression.
+    text: Check `info.getText()` against a proprietary regular expression.
+  - name: Call an external REST service to verify whether the term is confidential.
+    text: Call an external REST service to verify whether the term is confidential.
+  - name: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+    text: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+  type: HowTo
+- questions:
+  - answer: Yes, the handler is just a Java class, so you can register it in any Java‑based
+      service, including Spring Boot or Jakarta EE applications.
+    question: Can I use a custom redaction handler in a web application?
+  - answer: Absolutely—provide the password when opening the document; the engine
+      will decrypt it before invoking your handler.
+    question: Does the handler work with password‑protected PDFs?
+  - answer: The handler runs element‑by‑element, so memory impact is minimal. For
+      very large files, consider streaming the document to keep the footprint low.
+    question: How does the handler affect memory usage?
+  - answer: You can create a composite handler that delegates to several sub‑handlers,
+      but you must manage the order of execution manually.
+    question: Is it possible to chain multiple custom handlers?
+  - answer: The custom handler API has been stable since version 6.0; any later release
+      (including 7.0) supports it fully.
+    question: What version of GroupDocs.Redaction is required?
+  type: FAQPage
+tags:
+- custom redaction
+- GroupDocs.Redaction
+- java document processing
+- redaction handler
+- compliance
+title: Come implementare un gestore di redazione personalizzato java con GroupDocs
 type: docs
 url: /it/java/advanced-redaction/
 weight: 9
 ---
 
-# Custom Redaction Handler Java per GroupDocs.Redaction
+# Come implementare un gestore di redazione personalizzato java con GroupDocs
 
-In questa guida scoprirai **come creare un custom redaction handler Java** che si integra direttamente con GroupDocs.Redaction. Esamineremo il perché, quando e come estendere il motore di redazione integrato in modo da soddisfare requisiti di conformità complessi, integrare fonti di dati esterne e aggiungere logica decisionale guidata dall'AI. Che tu stia costruendo un portale sicuro per i documenti, una pipeline di conformità automatizzata o una soluzione personalizzata di audit‑trail, padroneggiare un custom redaction handler ti dà il controllo totale su cosa viene redatto e come.
+In questo tutorial imparerai **come implementare un gestore di redazione personalizzato java** che si integra direttamente con GroupDocs.Redaction. Esploreremo perché potresti aver bisogno di un gestore personalizzato, quando è la scelta giusta e una guida passo‑passo per estendere il motore integrato. Che tu stia costruendo un portale documentale sicuro, una pipeline di conformità automatizzata o una soluzione di audit‑trail personalizzata, padroneggiare un gestore di redazione personalizzato ti dà il controllo totale su cosa viene redatto e come.
 
-## Risposte Rapide
-- **Cos'è un custom redaction handler Java?** Una classe plug‑in che intercetta le richieste di redazione, applica logica personalizzata e restituisce il risultato finale della redazione.  
+## Risposte rapide
+- **Che cos'è un gestore di redazione personalizzato java?** È una classe plug‑in che intercetta le richieste di redazione, applica la tua logica e restituisce il risultato finale.  
 - **Perché usarlo?** Per gestire pattern di dati proprietari, chiamare servizi esterni o applicare modelli AI che il motore predefinito non supporta.  
 - **Ho bisogno di una licenza?** Sì—GroupDocs.Redaction richiede una licenza valida per l'uso in produzione.  
 - **Quale versione di Java è supportata?** Java 8 o superiore (Java 11 consigliato).  
-- **Posso combinarlo con callback?** Assolutamente—le callback possono attivare il custom handler per ogni elemento del documento.
+- **Posso combinarlo con callback?** Assolutamente—le callback possono attivare il gestore personalizzato per ogni elemento del documento.
 
-## Cos'è un custom redaction handler Java?
-Un **custom redaction handler Java** è un'implementazione definita dall'utente dell'interfaccia `RedactionHandler` (o della sua classe base astratta) che riceve ogni richiesta di redazione, ti consente di ispezionare il contenuto e decide se approvare, modificare o rifiutare la redazione. Questo hook è perfetto per scenari come:
+## Che cos'è un gestore di redazione personalizzato java?
+Un gestore di redazione personalizzato java è un'implementazione definita dall'utente dell'interfaccia `RedactionHandler` (o della sua classe base astratta) che riceve ogni richiesta di redazione, ti consente di ispezionare il contenuto e decide se approvare, modificare o rifiutare la redazione. Questo hook è perfetto per scenari come pattern regex proprietari, convalida basata su database o classificazione di machine‑learning in tempo reale.
 
-- Redigere dati che corrispondono a un pattern regex proprietario non coperto dalle politiche predefinite.  
-- Interrogare un database confidenziale per verificare se un termine deve essere nascosto.  
-- Eseguire un modello di machine‑learning che classifica le informazioni sensibili in tempo reale.  
+L'interfaccia `RedactionHandler` definisce un unico metodo `handle(RedactionInfo info)`. **RedactionInfo contiene i dettagli sull'elemento da redigere, come testo, posizione e tipo.** Quando il motore elabora un documento, crea un oggetto `RedactionInfo` per ogni elemento che corrisponde a una policy e lo passa al tuo gestore. Puoi quindi restituire un `RedactionInfo` modificato, contrassegnare l'elemento come sicuro o lanciare un'eccezione per abortire l'operazione.
 
-## Perché usare un custom handler con GroupDocs.Redaction?
-- **Flessibilità di conformità:** Soddisfare normative specifiche del settore (HIPAA, GDPR, PCI‑DSS) che richiedono regole di mascheramento personalizzate.  
-- **Integrazione della logica di business:** Collegare le decisioni di redazione ai tuoi servizi di valutazione del rischio esistenti.  
-- **Ottimizzazione delle prestazioni:** Saltare scansioni non necessarie accorciando la pipeline di redazione.  
-- **Assistenza AI:** Inserire modelli di linguaggio naturale per rilevare automaticamente PII, PHI o clausole confidenziali.  
+## Perché usare un gestore personalizzato con GroupDocs.Redaction?
+Utilizzare un gestore personalizzato ti offre flessibilità di conformità, integrazione della logica di business, ottimizzazione delle prestazioni e assistenza AI—tutto in un unico posto. Ti consente di personalizzare il comportamento della redazione per soddisfare requisiti normativi specifici, invocare servizi esterni per la convalida e ottimizzare l'elaborazione saltando scansioni non necessarie, migliorando così il throughput mantenendo standard rigorosi di protezione dei dati.
+
+- **Flessibilità di conformità:** Soddisfa i requisiti HIPAA, GDPR o PCI‑DSS che richiedono regole di mascheramento personalizzate.  
+- **Integrazione della logica di business:** Collega le decisioni di redazione ai tuoi servizi di valutazione del rischio o ai database di audit.  
+- **Ottimizzazione delle prestazioni:** Evita scansioni inutili accorciando la pipeline per contenuti noti sicuri.  
+- **Assistenza AI:** Integra modelli di linguaggio naturale per rilevare automaticamente PII, PHI o clausole confidenziali.  
+
+GroupDocs.Redaction supporta **oltre 50 formati di input e output** e può elaborare documenti di centinaia di pagine senza caricare l'intero file in memoria, rendendolo una solida base per pipeline di conformità ad alto throughput.
 
 ## Prerequisiti
 - GroupDocs.Redaction per Java (ultima versione stabile).  
 - Ambiente di sviluppo Java 8 o superiore (IDE, Maven/Gradle).  
 - Una licenza valida di GroupDocs.Redaction (licenze temporanee disponibili per i test).  
 
-## Guida Passo‑Passo
+## Come creare e registrare un gestore di redazione personalizzato java
+Questa sezione spiega i passaggi necessari per costruire un gestore di redazione personalizzato e rendere il motore Redaction consapevole di esso. Imparerai come aggiungere la libreria GroupDocs.Redaction al tuo progetto, implementare la classe gestore, configurare RedactionOptions e istanziare RedactionEngine con la tua logica personalizzata, garantendo che il gestore venga invocato durante l'elaborazione del documento.
 
-### Passo 1: Configurare la dipendenza Maven/Gradle
-Aggiungi l'artifact GroupDocs.Redaction al tuo progetto. Questo passaggio è invariato rispetto alla configurazione di base, ma è essenziale prima di poter registrare un custom handler.
+### Come configurare la dipendenza Maven/Gradle?
+Aggiungi l'artifact GroupDocs.Redaction al `pom.xml` o al `build.gradle` del tuo progetto. La dipendenza scarica tutti i binari richiesti e le librerie transitive, garantendo che il motore possa individuare il gestore a runtime. Dopo aver aggiornato il progetto, vedrai il pacchetto `com.groupdocs.redaction` nel tuo classpath.
 
-### Passo 2: Creare la classe custom handler
-Implementa l'interfaccia `RedactionHandler` (o estendi `BaseRedactionHandler`). All'interno del metodo `handle`, puoi ispezionare l'oggetto `RedactionInfo`, chiamare servizi esterni o applicare modelli AI.  
-*Mantieni il codice originale invariato; l'esempio qui sotto è fornito solo a scopo illustrativo.*
+### Come implementare la classe gestore personalizzata?
+L'interfaccia `RedactionHandler` è il punto di ingresso. Implementa il metodo `handle`, ispeziona il `RedactionInfo` fornito e applica la tua logica personalizzata.  
 
-### Passo 3: Registrare il handler con il motore Redaction
-Quando istanzi il `RedactionEngine`, passa la tua istanza di handler tramite l'oggetto `RedactionOptions`. Questo indica a GroupDocs.Redaction di invocare la tua logica durante l'elaborazione.
+> **Definition anchor:** `RedactionHandler` è il contratto funzionale che ti consente di intervenire nel flusso di lavoro della redazione.  
 
-### Passo 4: Applicare una policy di redazione ed eseguire il motore
-Crea una `RedactionPolicy` che faccia riferimento al custom handler, quindi chiama `engine.redact(document, policy)`. Il motore ora eseguirà la tua logica personalizzata per ogni elemento corrispondente.
+All'interno di `handle`, potresti:  
 
-### Passo 5: Testare e verificare
-Esegui test unitari che forniscono documenti contenenti sia dati standard sia dati sensibili personalizzati. Verifica che l'output corrisponda alle aspettative e che il handler registri i dettagli appropriati (usa il tutorial di logging avanzato collegato qui sotto per approfondimenti).
+1. Verificare `info.getText()` rispetto a un'espressione regolare proprietaria.  
+2. Chiamare un servizio REST esterno per verificare se il termine è confidenziale.  
+3. Invocare un modello TensorFlow o PyTorch per classificare lo snippet come PII.  
 
-## Problemi Comuni e Soluzioni
-- **Handler non invocato:** Assicurati che il handler sia correttamente collegato a `RedactionOptions` e che la policy lo faccia riferimento.  
-- **Collo di bottiglia delle prestazioni:** Se la chiamata al servizio esterno è lenta, considera il caching dei risultati o il batching delle richieste.  
-- **Errori di integrazione del modello AI:** Verifica che il formato di input del modello corrisponda al testo estratto da GroupDocs.Redaction.  
+Restituisci l'oggetto `RedactionInfo` (eventualmente modificato); il motore applicherà quindi la redazione finale in base al valore restituito.
 
-## Tutorial Disponibili
+### Come registrare il gestore con il motore Redaction?
+Crea un'istanza `RedactionOptions`, imposta il tuo gestore tramite `options.setHandler(new MyCustomHandler())` e poi passa le opzioni durante la costruzione del `RedactionEngine`. **RedactionOptions configura il comportamento del motore, includendo il gestore personalizzato, le impostazioni di output e altri parametri di elaborazione.** Questo indica a GroupDocs.Redaction di invocare la tua logica durante l'elaborazione.  
 
-### [Implementare il logging avanzato in Java con GroupDocs Redaction&#58; Guida completa](./advanced-logging-groupdocs-redaction-java/)
-Master advanced logging techniques using GroupDocs Redaction for Java. Learn to implement custom loggers, monitor document redactions effectively, and optimize your debugging process.
+> **Definition anchor:** `RedactionEngine` è il componente centrale che orchestra la scansione dei documenti, la valutazione delle policy e l'esecuzione della redazione.
 
-### [Guida alla Redazione Java&#58; Elaborazione sicura dei documenti con GroupDocs](./java-redaction-groupdocs-guide/)
-Master secure document redaction in Java using GroupDocs.Redaction. Learn setup, policy application, and processing techniques for sensitive data management.
+### Come applicare una policy di redazione ed eseguire il motore?
+Definisci una `RedactionPolicy` che faccia riferimento al gestore personalizzato, aggiungi regole predefinite o personalizzate e chiama `engine.redact(document, policy)`. Il motore itera su ogni elemento corrispondente, chiama il tuo gestore e scrive l'output redatto nella posizione di destinazione.
 
-### [Master Redazione Documenti in Java con GroupDocs.Redaction&#58; Guida completa per la conformità alla privacy](./master-document-redaction-java-groupdocs-redaction/)
-Learn to redact sensitive information from documents using GroupDocs.Redaction for Java. Protect data and comply with privacy laws effortlessly.
+### Come testare e verificare il gestore personalizzato?
+Crea test unitari che carichino documenti contenenti sia dati standard sia dati sensibili personalizzati. Dopo la redazione, confronta il file di output con una baseline attesa usando un diff binario o un'ispezione visiva. Abilita il logging avanzato (vedi il tutorial collegato) per catturare i dettagli di invocazione del gestore, i tempi di risposta e eventuali errori restituiti dai servizi esterni.
 
-### [Master Redazione Documenti in Java con GroupDocs.Redaction&#58; Guida completa](./master-document-redaction-groupdocs-redaction-java/)
-Learn how to redact sensitive information from documents using GroupDocs.Redaction for Java. Enhance document security and privacy effectively.
+## Problemi comuni e soluzioni
+- **Gestore non invocato:** Verifica che `RedactionOptions.setHandler()` sia chiamato prima della costruzione del motore e che la policy faccia riferimento al gestore.  
+- **Collo di bottiglia delle prestazioni:** Cache i risultati dei servizi esterni o raggruppa le richieste per ridurre la latenza.  
+- **Errori di integrazione del modello AI:** Assicurati che il formato di input del modello corrisponda al plain‑text estratto da GroupDocs.Redaction; potresti dover normalizzare spazi bianchi o caratteri Unicode prima.  
 
-### [Tecniche avanzate di redazione con GroupDocs.Redaction per Java&#58; Guida passo‑passo](./master-redaction-groupdocs-java-guide/)
-Learn to redact sensitive data in documents using GroupDocs.Redaction for Java. This guide covers configuration, policy management, and practical applications.
+## Domande frequenti
 
-### [Padroneggiare la sicurezza dei documenti in Java&#58; Redazione di frasi esatte e rasterizzazione avanzata con GroupDocs.Redaction](./groupdocs-redaction-java-document-security/)
-Learn how to secure sensitive information in documents using GroupDocs.Redaction for Java. Implement exact phrase redaction and advanced rasterization options seamlessly.
+**D: Posso usare un gestore di redazione personalizzato in un'applicazione web?**  
+R: Sì, il gestore è semplicemente una classe Java, quindi puoi registrarlo in qualsiasi servizio basato su Java, inclusi Spring Boot o applicazioni Jakarta EE.
 
-## Risorse Aggiuntive
+**D: Il gestore funziona con PDF protetti da password?**  
+R: Assolutamente—fornisci la password quando apri il documento; il motore lo decritterà prima di invocare il tuo gestore.
 
-- [Documentazione di GroupDocs.Redaction per Java](https://docs.groupdocs.com/redaction/java/)
-- [Riferimento API di GroupDocs.Redaction per Java](https://reference.groupdocs.com/redaction/java/)
-- [Download di GroupDocs.Redaction per Java](https://releases.groupdocs.com/redaction/java/)
-- [Forum di GroupDocs.Redaction](https://forum.groupdocs.com/c/redaction/33)
+**D: Come influisce il gestore sull'utilizzo della memoria?**  
+R: Il gestore opera elemento per elemento, quindi l'impatto sulla memoria è minimo. Per file molto grandi, considera lo streaming del documento per mantenere un basso consumo di risorse.
+
+**D: È possibile concatenare più gestori personalizzati?**  
+R: Puoi creare un gestore composito che delega a diversi sotto‑gestori, ma devi gestire manualmente l'ordine di esecuzione.
+
+**D: Quale versione di GroupDocs.Redaction è necessaria?**  
+R: L'API del gestore personalizzato è stabile dalla versione 6.0; qualsiasi versione successiva (inclusa la 7.0) la supporta pienamente.
+
+## Risorse aggiuntive
+
+- [Documentazione GroupDocs.Redaction per Java](https://docs.groupdocs.com/redaction/java/)
+- [Riferimento API GroupDocs.Redaction per Java](https://reference.groupdocs.com/redaction/java/)
+- [Download GroupDocs.Redaction per Java](https://releases.groupdocs.com/redaction/java/)
+- [Forum GroupDocs.Redaction](https://forum.groupdocs.com/c/redaction/33)
 - [Supporto gratuito](https://forum.groupdocs.com/)
 - [Licenza temporanea](https://purchase.groupdocs.com/temporary-license/)
 
-## PAROLE CHIAVE TARGET:
+## Tutorial disponibili
 
-**Parola chiave primaria (MASSIMA PRIORITÀ):**  
-custom redaction handler java
+### [Implementare il logging avanzato in Java con GroupDocs Redaction: una guida completa](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)
+Masterizzare le tecniche di logging avanzato usando GroupDocs Redaction per Java. Impara a implementare logger personalizzati, monitorare le redazioni dei documenti in modo efficace e ottimizzare il tuo processo di debug.
 
-**Parole chiave secondarie (DI SUPPORTO):**  
-Not specified
+### [Guida alla redazione Java: elaborazione sicura dei documenti con GroupDocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+Masterizzare la redazione sicura dei documenti in Java usando GroupDocs.Redaction. Impara configurazione, applicazione di policy e tecniche di elaborazione per la gestione dei dati sensibili.
 
-**Strategia di integrazione delle parole chiave:**
-1. Parola chiave primaria: Usare 3-5 volte (titolo, meta, primo paragrafo, intestazione H2, corpo)  
-2. Parole chiave secondarie: Usare 1-2 volte ciascuna (intestazioni, testo del corpo)  
-3. Tutte le parole chiave devono essere integrate naturalmente - dare priorità alla leggibilità rispetto al conteggio delle parole chiave  
-4. Se una parola chiave non si adatta naturalmente, usa una variazione semantica o omettila  
+### [Masterizzare la redazione di documenti in Java usando GroupDocs.Redaction: una guida completa per la conformità alla privacy](/redaction/java/advanced-redaction/master-document-redaction-java-groupdocs-redaction/)
+Impara a redigere informazioni sensibili da documenti usando GroupDocs.Redaction per Java. Proteggi i dati e rispetta le leggi sulla privacy senza sforzo.
 
----
+### [Masterizzare la redazione di documenti in Java con GroupDocs.Redaction: una guida completa](/redaction/java/advanced-redaction/master-document-redaction-groupdocs-redaction-java/)
+Scopri come redigere informazioni sensibili da documenti usando GroupDocs.Redaction per Java. Migliora la sicurezza e la privacy dei documenti in modo efficace.
 
-**Ultimo aggiornamento:** 2026-04-10  
-**Testato con:** GroupDocs.Redaction 7.0 (latest)  
+### [Tecniche avanzate di redazione con GroupDocs.Redaction per Java: una guida passo‑passo](/redaction/java/advanced-redaction/master-redaction-groupdocs-java-guide/)
+Impara a redigere dati sensibili nei documenti usando GroupDocs.Redaction per Java. Questa guida copre configurazione, gestione delle policy e applicazioni pratiche.
+
+### [Padroneggiare la sicurezza dei documenti in Java: redazione di frasi esatte e rasterizzazione avanzata con GroupDocs.Redaction](/redaction/java/advanced-redaction/groupdocs-redaction-java-document-security/)
+Impara a proteggere informazioni sensibili nei documenti usando GroupDocs.Redaction per Java. Implementa la redazione di frasi esatte e opzioni di rasterizzazione avanzata senza problemi.
+
+**Ultimo aggiornamento:** 2026-11-28  
+**Testato con:** GroupDocs.Redaction 7.0 (ultima versione)  
 **Autore:** GroupDocs
+
+```java
+package com.example.redaction;
+
+import com.groupdocs.redaction.redaction.RedactionHandler;
+import com.groupdocs.redaction.redaction.RedactionInfo;
+import com.groupdocs.redaction.redaction.RedactionResult;
+
+public class CustomRedactionHandler implements RedactionHandler {
+    @Override
+    public RedactionResult handle(RedactionInfo info) {
+        // Example: block redaction of any term containing "CONFIDENTIAL"
+        if (info.getText().contains("CONFIDENTIAL")) {
+            return RedactionResult.reject("Proprietary term detected");
+        }
+        // Otherwise, approve the redaction
+        return RedactionResult.approve();
+    }
+}
+```
+
+## Tutorial correlati
+
+- [Implementare gestori di formato personalizzati Java Groupdocs Redaction](/redaction/java/format-handling/implement-custom-format-handlers-java-groupdocs-redaction/)
+- [Guida alla redazione Java Groupdocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+- [Logging avanzato Groupdocs Redaction Java](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)

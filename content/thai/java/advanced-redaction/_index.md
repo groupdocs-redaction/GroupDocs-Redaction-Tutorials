@@ -1,89 +1,143 @@
 ---
-date: 2026-04-10
-description: เรียนรู้วิธีการสร้างตัวจัดการการลบข้อมูลส่วนบุคคลแบบกำหนดเองใน Java สำหรับ
-  GroupDocs.Redaction, นำโยบายการลบข้อมูล, การเรียกกลับ, และการลบข้อมูลด้วย AI ไปใช้ในแอปพลิเคชัน
-  Java ของคุณ.
+date: 2026-11-28
+description: เรียนรู้วิธีการทำ custom redaction handler java สำหรับ GroupDocs.Redaction,
+  ใช้นโยบาย, callbacks, และ AI‑assisted redaction ในแอปพลิเคชัน Java
 keywords:
 - custom redaction handler java
 - groupdocs redaction java
-- redaction policies java
-title: ตัวจัดการการลบข้อมูลแบบกำหนดเอง Java สำหรับ GroupDocs.Redaction
+- java redaction handler
+- custom redaction java
+lastmod: 2026-11-28
+og_description: ทำ custom redaction handler java สำหรับ GroupDocs.Redaction, เชื่อมต่อบริการภายนอก,
+  และใช้ AI‑assisted redaction. ทำตามคำแนะนำขั้นตอนต่อขั้นตอนและแนวปฏิบัติที่ดีที่สุด.
+og_image_alt: Guide showing Java code and GroupDocs.Redaction workflow for custom
+  redaction handler
+og_title: วิธีการทำ custom redaction handler java กับ GroupDocs
+schemas:
+- author: GroupDocs
+  dateModified: '2026-11-28'
+  description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  headline: How to implement a custom redaction handler java with GroupDocs
+  type: TechArticle
+- description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  name: How to implement a custom redaction handler java with GroupDocs
+  steps:
+  - name: Check `info.getText()` against a proprietary regular expression.
+    text: Check `info.getText()` against a proprietary regular expression.
+  - name: Call an external REST service to verify whether the term is confidential.
+    text: Call an external REST service to verify whether the term is confidential.
+  - name: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+    text: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+  type: HowTo
+- questions:
+  - answer: Yes, the handler is just a Java class, so you can register it in any Java‑based
+      service, including Spring Boot or Jakarta EE applications.
+    question: Can I use a custom redaction handler in a web application?
+  - answer: Absolutely—provide the password when opening the document; the engine
+      will decrypt it before invoking your handler.
+    question: Does the handler work with password‑protected PDFs?
+  - answer: The handler runs element‑by‑element, so memory impact is minimal. For
+      very large files, consider streaming the document to keep the footprint low.
+    question: How does the handler affect memory usage?
+  - answer: You can create a composite handler that delegates to several sub‑handlers,
+      but you must manage the order of execution manually.
+    question: Is it possible to chain multiple custom handlers?
+  - answer: The custom handler API has been stable since version 6.0; any later release
+      (including 7.0) supports it fully.
+    question: What version of GroupDocs.Redaction is required?
+  type: FAQPage
+tags:
+- custom redaction
+- GroupDocs.Redaction
+- java document processing
+- redaction handler
+- compliance
+title: วิธีการทำ custom redaction handler java กับ GroupDocs
 type: docs
 url: /th/java/advanced-redaction/
 weight: 9
 ---
 
-# ตัวจัดการการลบข้อมูลแบบกำหนดเอง Java สำหรับ GroupDocs.Redaction
+# วิธีการใช้งาน custom redaction handler java กับ GroupDocs
 
-ในคู่มือนี้คุณจะได้ค้นพบ **วิธีสร้างตัวจัดการการลบข้อมูลแบบกำหนดเอง Java** ที่เชื่อมต่อโดยตรงกับ GroupDocs.Redaction เราจะอธิบายเหตุผล เวลา และวิธีการขยายเครื่องยนต์การลบข้อมูลที่มีมาให้เพื่อให้คุณสามารถตอบสนองข้อกำหนดการปฏิบัติตามที่ซับซ้อน ผสานรวมกับแหล่งข้อมูลภายนอก และเพิ่มตรรกะการตัดสินใจที่ขับเคลื่อนด้วย AI ไม่ว่าคุณจะกำลังสร้างพอร์ทัลเอกสารที่ปลอดภัย ระบบอัตโนมัติการปฏิบัติตาม หรือโซลูชันการตรวจสอบแบบกำหนดเอง การเชี่ยวชาญตัวจัดการการลบข้อมูลแบบกำหนดเองจะให้การควบคุมทั้งหมดเหนือสิ่งที่ถูกลบและวิธีการลบ
+ในบทแนะนำนี้คุณจะได้เรียนรู้ **วิธีการใช้งาน custom redaction handler java** ที่เชื่อมต่อโดยตรงกับ GroupDocs.Redaction เราจะสำรวจว่าทำไมคุณอาจต้องการ custom handler, เมื่อใดที่เป็นตัวเลือกที่เหมาะสม, และคำแนะนำแบบขั้นตอนเพื่อขยาย engine ที่มีอยู่ ไม่ว่าคุณกำลังสร้างพอร์ทัลเอกสารที่ปลอดภัย, ระบบอัตโนมัติ compliance, หรือโซลูชัน audit‑trail แบบกำหนดเอง การเชี่ยวชาญ custom redaction handler จะให้คุณควบคุมทั้งหมดว่าข้อมูลใดถูกลบและอย่างไร
 
-## คำตอบด่วน
-- **What is a custom redaction handler Java?** คลาสปลั๊ก‑อินที่ดักจับคำขอการลบข้อมูล ใช้ตรรกะแบบกำหนดเอง และส่งคืนผลลัพธ์การลบข้อมูลขั้นสุดท้าย.  
-- **Why use it?** เพื่อจัดการรูปแบบข้อมูลที่เป็นกรรมสิทธิ์ เรียกใช้บริการภายนอก หรือใช้โมเดล AI ที่เครื่องยนต์มาตรฐานไม่รองรับ.  
-- **Do I need a license?** ใช่ — GroupDocs.Redaction ต้องการใบอนุญาตที่ถูกต้องสำหรับการใช้งานในสภาพแวดล้อมการผลิต.  
-- **Which Java version is supported?** Java 8 หรือสูงกว่า (แนะนำ Java 11).  
-- **Can I combine it with callbacks?** แน่นอน — callbacks สามารถเรียกตัวจัดการแบบกำหนดเองสำหรับแต่ละองค์ประกอบของเอกสารได้.
+## คำตอบสั้น
+- **custom redaction handler java คืออะไร?** เป็นคลาส plug‑in ที่ดักจับคำขอ redaction, ใช้ตรรกะของคุณเอง, และคืนผลลัพธ์สุดท้าย.  
+- **ทำไมต้องใช้?** เพื่อจัดการรูปแบบข้อมูลที่เป็นกรรมสิทธิ์, เรียกใช้บริการภายนอก, หรือใช้โมเดล AI ที่ engine ที่มาพร้อมไม่รองรับ.  
+- **ต้องการใบอนุญาตหรือไม่?** ใช่—GroupDocs.Redaction ต้องการใบอนุญาตที่ถูกต้องสำหรับการใช้งานใน production.  
+- **รองรับเวอร์ชัน Java ใด?** Java 8 หรือสูงกว่า (แนะนำ Java 11).  
+- **ฉันสามารถรวมกับ callbacks ได้หรือไม่?** แน่นอน—callbacks สามารถเรียก custom handler สำหรับแต่ละองค์ประกอบของเอกสาร.
 
-## อะไรคือ custom redaction handler Java?
-**custom redaction handler Java** คือการนำไปใช้ที่กำหนดโดยผู้ใช้ของอินเทอร์เฟซ `RedactionHandler` (หรือฐานแบบนามธรรม) ที่รับคำขอการลบข้อมูลแต่ละรายการ ให้คุณตรวจสอบเนื้อหา และตัดสินใจว่าจะอนุมัติ แก้ไข หรือปฏิเสธการลบข้อมูล ตัว hook นี้เหมาะอย่างยิ่งสำหรับสถานการณ์เช่น:
+## custom redaction handler java คืออะไร?
+custom redaction handler java คือการนำไปใช้ที่กำหนดโดยผู้ใช้ของอินเทอร์เฟซ `RedactionHandler` (หรือฐานแบบ abstract) ที่รับคำขอ redaction แต่ละรายการ, ให้คุณตรวจสอบเนื้อหา, และตัดสินใจว่าจะอนุมัติ, แก้ไข, หรือปฏิเสธ redaction การเชื่อมต่อนี้เหมาะสำหรับสถานการณ์เช่นรูปแบบ regex ที่เป็นกรรมสิทธิ์, การตรวจสอบจากฐานข้อมูล, หรือการจำแนกแบบ machine‑learning แบบเรียลไทม์
 
-- การลบข้อมูลที่ตรงกับรูปแบบ regex ที่เป็นกรรมสิทธิ์ซึ่งไม่ได้ครอบคลุมโดยนโยบายเริ่มต้น.  
-- การสืบค้นฐานข้อมูลลับเพื่อยืนยันว่าคำต้องถูกซ่อนหรือไม่.  
-- การรันโมเดลแมชชีน‑เลิร์นนิงที่จำแนกข้อมูลที่ละเอียดอ่อนแบบเรียลไทม์.  
+`RedactionHandler` อินเทอร์เฟซกำหนดเมธอดเดียวคือ `handle(RedactionInfo info)`. **RedactionInfo มีรายละเอียดเกี่ยวกับองค์ประกอบที่กำลังถูกลบ เช่น ข้อความ, ตำแหน่ง, และประเภท.** เมื่อ engine ประมวลผลเอกสาร, มันจะสร้างอ็อบเจ็กต์ `RedactionInfo` สำหรับทุกองค์ประกอบที่ตรงกับนโยบายและส่งให้ handler ของคุณ คุณสามารถคืน `RedactionInfo` ที่แก้ไข, ทำเครื่องหมายว่าเป็นปลอดภัย, หรือโยนข้อยกเว้นเพื่อยกเลิกการทำงาน
 
-## ทำไมต้องใช้ตัวจัดการแบบกำหนดเองกับ GroupDocs.Redaction?
-- **Compliance flexibility:** ตอบสนองต่อข้อกำหนดอุตสาหกรรมเฉพาะ (HIPAA, GDPR, PCI‑DSS) ที่ต้องการกฎการปกปิดข้อมูลแบบกำหนดเอง.  
-- **Business logic integration:** เชื่อมการตัดสินใจการลบข้อมูลกับบริการประเมินความเสี่ยงที่คุณมีอยู่.  
-- **Performance tuning:** ข้ามการสแกนที่ไม่จำเป็นโดยการตัดวงจรการทำงานของ pipeline การลบข้อมูล.  
-- **AI assistance:** เชื่อมโมเดลภาษาธรรมชาติเพื่อค้นหา PII, PHI หรือข้อกำหนดลับโดยอัตโนมัติ.
+## ทำไมต้องใช้ custom handler กับ GroupDocs.Redaction?
+การใช้ custom handler ให้ความยืดหยุ่นด้าน compliance, การผสานรวม business‑logic, การปรับประสิทธิภาพ, และการช่วยเหลือจาก AI—ทั้งหมดในที่เดียว มันทำให้คุณปรับพฤติกรรม redaction ให้ตรงกับข้อกำหนดกฎระเบียบเฉพาะ, เรียกใช้บริการภายนอกเพื่อการตรวจสอบ, และเพิ่มประสิทธิภาพการประมวลผลโดยข้ามการสแกนที่ไม่จำเป็น, ส่งผลให้ throughput เพิ่มขึ้นพร้อมกับรักษามาตรฐานการปกป้องข้อมูลอย่างเข้มงวด
+- **Compliance flexibility:** ตอบสนองความต้องการ HIPAA, GDPR, หรือ PCI‑DSS ที่ต้องการกฎการปกปิดข้อมูลแบบกำหนดเอง.  
+- **Business‑logic integration:** เชื่อมต่อการตัดสินใจ redaction กับบริการประเมินความเสี่ยงหรือฐานข้อมูล audit ของคุณ.  
+- **Performance tuning:** ข้ามการสแกนที่ไม่จำเป็นโดยตัดวงจร pipeline สำหรับเนื้อหาที่รู้ว่าปลอดภัย.  
+- **AI assistance:** เชื่อมต่อโมเดลภาษาธรรมชาติเพื่อค้นหา PII, PHI, หรือข้อกำหนดลับโดยอัตโนมัติ.  
+
+GroupDocs.Redaction รองรับ **รูปแบบอินพุตและเอาต์พุตกว่า 50+** และสามารถประมวลผลเอกสารหลายร้อยหน้าโดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ ทำให้เป็นพื้นฐานที่มั่นคงสำหรับ pipeline compliance ที่มี throughput สูง
 
 ## ข้อกำหนดเบื้องต้น
 - GroupDocs.Redaction for Java (รุ่นเสถียรล่าสุด).  
-- Java 8 หรือสภาพแวดล้อมการพัฒนาที่ใหม่กว่า (IDE, Maven/Gradle).  
-- ใบอนุญาต GroupDocs.Redaction ที่ถูกต้อง (มีใบอนุญาตชั่วคราวสำหรับการทดสอบ).
+- สภาพแวดล้อมการพัฒนา Java 8 หรือใหม่กว่า (IDE, Maven/Gradle).  
+- ใบอนุญาต GroupDocs.Redaction ที่ถูกต้อง (มีใบอนุญาตชั่วคราวสำหรับการทดสอบ).  
 
-## คู่มือแบบขั้นตอน
+## วิธีสร้างและลงทะเบียน custom redaction handler java
+ส่วนนี้อธิบายขั้นตอนที่จำเป็นในการสร้าง custom redaction handler และทำให้ Redaction engine รู้จักกับมัน คุณจะได้เรียนรู้วิธีเพิ่มไลบรารี GroupDocs.Redaction ไปยังโปรเจค, สร้างคลาส handler, กำหนดค่า RedactionOptions, และสร้างอินสแตนซ์ RedactionEngine ด้วยตรรกะของคุณ, เพื่อให้ handler ถูกเรียกใช้ระหว่างการประมวลผลเอกสาร
 
-### ขั้นตอนที่ 1: ตั้งค่าการพึ่งพา Maven/Gradle
-เพิ่ม artifact ของ GroupDocs.Redaction ลงในโปรเจกต์ของคุณ ขั้นตอนนี้เหมือนกับการตั้งค่าเบื้องต้น แต่จำเป็นต้องทำก่อนที่คุณจะลงทะเบียนตัวจัดการแบบกำหนดเอง.
+### วิธีตั้งค่า dependency ของ Maven/Gradle?
+เพิ่ม artifact ของ GroupDocs.Redaction ไปยัง `pom.xml` หรือ `build.gradle` ของโปรเจค dependency จะดึงไบนารีและไลบรารีที่จำเป็นทั้งหมด, ทำให้ engine สามารถค้นหา handler ได้ใน runtime หลังจากรีเฟรชโปรเจค, คุณจะเห็นแพคเกจ `com.groupdocs.redaction` บน classpath ของคุณ
 
-### ขั้นตอนที่ 2: สร้างคลาสตัวจัดการแบบกำหนดเอง
-นำไปใช้ `RedactionHandler` interface (หรือสืบทอดจาก `BaseRedactionHandler`). ภายในเมธอด `handle` คุณสามารถตรวจสอบอ็อบเจกต์ `RedactionInfo` เรียกบริการภายนอก หรือใช้โมเดล AI.  
-*Keep the original code unchanged; the example below is provided for context only.*
+### วิธีการ implement คลาส custom handler?
+`RedactionHandler` อินเทอร์เฟซเป็นจุดเริ่มต้น. Implement เมธอด `handle`, ตรวจสอบ `RedactionInfo` ที่ได้รับ, และใช้ตรรกะของคุณเอง  
+> **Definition anchor:** `RedactionHandler` คือสัญญาฟังก์ชันที่ให้คุณแทรกแซง workflow ของ redaction.  
 
-### ขั้นตอนที่ 3: ลงทะเบียนตัวจัดการกับเครื่องยนต์ Redaction
-เมื่อคุณสร้างอินสแตนซ์ของ `RedactionEngine` ให้ส่งอ็อบเจกต์ตัวจัดการของคุณผ่าน `RedactionOptions`. สิ่งนี้บอก GroupDocs.Redaction ให้เรียกตรรกะของคุณระหว่างการประมวลผล.
+ภายใน `handle`, คุณอาจ:
+1. ตรวจสอบ `info.getText()` กับ regular expression ที่เป็นกรรมสิทธิ์.  
+2. เรียกบริการ REST ภายนอกเพื่อยืนยันว่าคำนี้เป็นข้อมูลลับหรือไม่.  
+3. เรียกโมเดล TensorFlow หรือ PyTorch เพื่อจำแนกสแนปเป็น PII.  
 
-### ขั้นตอนที่ 4: ใช้นโยบายการลบข้อมูลและรันเครื่องยนต์
-สร้าง `RedactionPolicy` ที่อ้างอิงถึงตัวจัดการแบบกำหนดเอง แล้วเรียก `engine.redact(document, policy)`. ตอนนี้เครื่องยนต์จะดำเนินตรรกะของคุณสำหรับทุกองค์ประกอบที่ตรงกับเงื่อนไข.
+คืนอ็อบเจ็กต์ `RedactionInfo` (อาจถูกแก้ไข); engine จะทำการ redaction สุดท้ายตามค่าที่คุณคืน
 
-### ขั้นตอนที่ 5: ทดสอบและตรวจสอบ
-รัน unit test ที่ป้อนเอกสารที่มีข้อมูลมาตรฐานและข้อมูลที่ละเอียดอ่อนแบบกำหนดเอง ตรวจสอบว่าผลลัพธ์ตรงตามที่คาดหวังและตัวจัดการบันทึกรายละเอียดที่เหมาะสม (ใช้บทเรียนการบันทึกขั้นสูงที่ลิงก์ด้านล่างเพื่อเข้าใจลึกขึ้น).
+### วิธีลงทะเบียน handler กับ Redaction engine?
+สร้างอินสแตนซ์ `RedactionOptions`, ตั้ง handler ของคุณผ่าน `options.setHandler(new MyCustomHandler())`, แล้วส่ง options นี้เมื่อสร้าง `RedactionEngine`. **RedactionOptions กำหนดพฤติกรรมของ engine, รวมถึง custom handler, การตั้งค่า output, และพารามิเตอร์การประมวลผลอื่นๆ.** สิ่งนี้บอก GroupDocs.Redaction ให้เรียกตรรกะของคุณระหว่างการประมวลผล  
+> **Definition anchor:** `RedactionEngine` คือคอมโพเนนต์หลักที่จัดการการสแกนเอกสาร, การประเมินนโยบาย, และการดำเนินการ redaction.  
+
+### วิธีใช้ redaction policy และรัน engine?
+กำหนด `RedactionPolicy` ที่อ้างอิง custom handler, เพิ่มกฎ built‑in หรือ custom ใดๆ, แล้วเรียก `engine.redact(document, policy)`. engine จะวนลูปผ่านแต่ละองค์ประกอบที่ตรง, เรียก handler ของคุณ, และเขียนผลลัพธ์ที่ลบแล้วไปยังตำแหน่งเป้าหมาย
+
+### วิธีทดสอบและตรวจสอบ custom handler?
+สร้าง unit test ที่โหลดเอกสารที่มีข้อมูลมาตรฐานและข้อมูลที่ละเอียดอ่อนแบบ custom. หลังการ redaction, เปรียบเทียบไฟล์ผลลัพธ์กับ baseline ที่คาดหวังโดยใช้ binary diff หรือการตรวจสอบด้วยตา เปิดการบันทึกขั้นสูง (ดู tutorial ที่เชื่อมโยง) เพื่อบันทึกรายละเอียดการเรียก handler, เวลาในการตอบสนอง, และข้อผิดพลาดใดๆ ที่ได้รับจากบริการภายนอก
 
 ## ปัญหาทั่วไปและวิธีแก้
-- **Handler not invoked:** ตรวจสอบว่าตัวจัดการถูกแนบอย่างถูกต้องกับ `RedactionOptions` และนโยบายอ้างอิงถึงมัน.  
-- **Performance bottleneck:** หากการเรียกบริการภายนอกช้า ให้พิจารณาแคชผลลัพธ์หรือทำ batch คำขอ.  
-- **AI model integration errors:** ตรวจสอบว่ารูปแบบอินพุตของโมเดลตรงกับข้อความที่ GroupDocs.Redaction ดึงออกมา.
+- **Handler not invoked:** ตรวจสอบว่าได้เรียก `RedactionOptions.setHandler()` ก่อนการสร้าง engine และนโยบายอ้างอิงถึง handler.  
+- **Performance bottleneck:** แคชผลลัพธ์จากบริการภายนอกหรือทำ batch request เพื่อลด latency.  
+- **AI model integration errors:** ตรวจสอบว่า format ของอินพุตโมเดลตรงกับ plain‑text ที่ GroupDocs.Redaction สกัด; คุณอาจต้องทำ normalization ของ whitespace หรืออักขระ Unicode ก่อน  
 
-## คอร์สสอนที่มีให้
+## คำถามที่พบบ่อย
 
-### [การทำบันทึกขั้นสูงใน Java กับ GroupDocs Redaction: คู่มือฉบับสมบูรณ์](./advanced-logging-groupdocs-redaction-java/)
-เรียนรู้เทคนิคการบันทึกขั้นสูงโดยใช้ GroupDocs Redaction สำหรับ Java. ทำความเข้าใจการสร้างโลเกอร์แบบกำหนดเอง, การตรวจสอบการลบข้อมูลของเอกสารอย่างมีประสิทธิภาพ, และการปรับกระบวนการดีบักของคุณ.
+**Q: สามารถใช้ custom redaction handler ในเว็บแอปพลิเคชันได้หรือไม่?**  
+A: ใช่, handler เป็นเพียงคลาส Java, ดังนั้นคุณสามารถลงทะเบียนในบริการใดๆ ที่ใช้ Java, รวมถึง Spring Boot หรือแอปพลิเคชัน Jakarta EE.
 
-### [Java Redaction Guide: Secure Document Processing with GroupDocs](./java-redaction-groupdocs-guide/)
-เรียนรู้การลบข้อมูลอย่างปลอดภัยใน Java ด้วย GroupDocs.Redaction. ทำความเข้าใจการตั้งค่า, การใช้ policy, และเทคนิคการประมวลผลข้อมูลที่ละเอียดอ่อน.
+**Q: handler ทำงานกับ PDF ที่มีการป้องกันด้วยรหัสผ่านหรือไม่?**  
+A: แน่นอน—ให้รหัสผ่านเมื่อเปิดเอกสาร; engine จะถอดรหัสก่อนเรียก handler ของคุณ.
 
-### [Master Document Redaction in Java Using GroupDocs.Redaction: A Comprehensive Guide for Privacy Compliance](./master-document-redaction-java-groupdocs-redaction/)
-เรียนรู้การลบข้อมูลที่ละเอียดอ่อนจากเอกสารด้วย GroupDocs.Redaction สำหรับ Java. ปกป้องข้อมูลและปฏิบัติตามกฎหมายความเป็นส่วนตัวได้อย่างง่ายดาย.
+**Q: handler มีผลต่อการใช้หน่วยความจำอย่างไร?**  
+A: handler ทำงานแบบ element‑by‑element, ดังนั้นผลกระทบต่อหน่วยความจำน้อย. สำหรับไฟล์ขนาดใหญ่มาก, พิจารณา streaming เอกสารเพื่อรักษาขนาดหน่วยความจำให้ต่ำ.
 
-### [Master Document Redaction in Java with GroupDocs.Redaction: A Comprehensive Guide](./master-document-redaction-groupdocs-redaction-java/)
-เรียนรู้วิธีลบข้อมูลที่ละเอียดอ่อนจากเอกสารด้วย GroupDocs.Redaction สำหรับ Java. เสริมความปลอดภัยและความเป็นส่วนตัวของเอกสารอย่างมีประสิทธิภาพ.
+**Q: สามารถเชื่อมต่อหลาย custom handler เข้าด้วยกันได้หรือไม่?**  
+A: คุณสามารถสร้าง composite handler ที่มอบหมายงานให้หลาย sub‑handler, แต่ต้องจัดการลำดับการทำงานด้วยตนเอง.
 
-### [Master Redaction Techniques with GroupDocs.Redaction for Java: A Step‑By‑Step Guide](./master-redaction-groupdocs-java-guide/)
-เรียนรู้การลบข้อมูลที่ละเอียดอ่อนในเอกสารด้วย GroupDocs.Redaction สำหรับ Java. คู่มือนี้ครอบคลุมการตั้งค่า, การจัดการ policy, และการประยุกต์ใช้จริง.
-
-### [Mastering Document Security in Java: Exact Phrase Redaction and Advanced Rasterization with GroupDocs.Redaction](./groupdocs-redaction-java-document-security/)
-เรียนรู้วิธีปกป้องข้อมูลที่ละเอียดอ่อนในเอกสารด้วย GroupDocs.Redaction สำหรับ Java. นำเทคนิคการลบวลีที่ตรงกันและการเรสเตอร์ขั้นสูงมาใช้ได้อย่างราบรื่น.
+**Q: ต้องการเวอร์ชันของ GroupDocs.Redaction ใด?**  
+A: API ของ custom handler มีความเสถียรตั้งแต่เวอร์ชัน 6.0; เวอร์ชันใดก็ตามที่ต่อมารวมถึง 7.0 รองรับอย่างเต็มที่.
 
 ## แหล่งข้อมูลเพิ่มเติม
 
@@ -91,25 +145,55 @@ weight: 9
 - [อ้างอิง API GroupDocs.Redaction สำหรับ Java](https://reference.groupdocs.com/redaction/java/)
 - [ดาวน์โหลด GroupDocs.Redaction สำหรับ Java](https://releases.groupdocs.com/redaction/java/)
 - [ฟอรั่ม GroupDocs.Redaction](https://forum.groupdocs.com/c/redaction/33)
-- [การสนับสนุนฟรี](https://forum.groupdocs.com/)
+- [สนับสนุนฟรี](https://forum.groupdocs.com/)
 - [ใบอนุญาตชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
 
-## คำสำคัญเป้าหมาย:
+## บทแนะนำที่พร้อมใช้งาน
 
-**คีย์เวิร์ดหลัก (ความสำคัญสูงสุด):**  
-custom redaction handler java
+### [ทำความเข้าใจการบันทึกขั้นสูงใน Java ด้วย GroupDocs Redaction: คู่มือฉบับสมบูรณ์](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)
+เชี่ยวชาญเทคนิคการบันทึกขั้นสูงโดยใช้ GroupDocs Redaction สำหรับ Java. เรียนรู้การสร้าง custom logger, ตรวจสอบการ redaction ของเอกสารอย่างมีประสิทธิภาพ, และปรับกระบวนการดีบักของคุณ.
 
-**คีย์เวิร์ดรอง (สนับสนุน):**  
-ไม่ได้ระบุ
+### [คู่มือการ redaction ใน Java: การประมวลผลเอกสารอย่างปลอดภัยด้วย GroupDocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+เชี่ยวชาญการ redaction เอกสารอย่างปลอดภัยใน Java ด้วย GroupDocs.Redaction. เรียนรู้การตั้งค่า, การใช้ policy, และเทคนิคการประมวลผลสำหรับการจัดการข้อมูลที่ละเอียดอ่อน.
 
-**กลยุทธ์การรวมคีย์เวิร์ด:**
-1. Primary keyword: Use 3-5 times (title, meta, first paragraph, H2 heading, body)  
-2. Secondary keywords: Use 1-2 times each (headings, body text)  
-3. All keywords must be integrated naturally - prioritize readability over keyword count  
-4. If a keyword doesn't fit naturally, use a semantic variation or skip it  
+### [เชี่ยวชาญการ redaction เอกสารใน Java ด้วย GroupDocs.Redaction: คู่มือฉบับสมบูรณ์สำหรับการปฏิบัติตามความเป็นส่วนตัว](/redaction/java/advanced-redaction/master-document-redaction-java-groupdocs-redaction/)
+เรียนรู้การลบข้อมูลที่ละเอียดอ่อนจากเอกสารโดยใช้ GroupDocs.Redaction สำหรับ Java. ปกป้องข้อมูลและปฏิบัติตามกฎหมายความเป็นส่วนตัวได้อย่างง่ายดาย.
 
----
+### [เชี่ยวชาญการ redaction เอกสารใน Java ด้วย GroupDocs.Redaction: คู่มือฉบับสมบูรณ์](/redaction/java/advanced-redaction/master-document-redaction-groupdocs-redaction-java/)
+เรียนรู้วิธีลบข้อมูลที่ละเอียดอ่อนจากเอกสารโดยใช้ GroupDocs.Redaction สำหรับ Java. เสริมความปลอดภัยและความเป็นส่วนตัวของเอกสารอย่างมีประสิทธิภาพ.
 
-**อัปเดตล่าสุด:** 2026-04-10  
+### [เชี่ยวชาญเทคนิค Redaction ด้วย GroupDocs.Redaction สำหรับ Java: คู่มือขั้นตอนต่อขั้นตอน](/redaction/java/advanced-redaction/master-redaction-groupdocs-java-guide/)
+เรียนรู้การลบข้อมูลที่ละเอียดอ่อนในเอกสารโดยใช้ GroupDocs.Redaction สำหรับ Java. คู่มือนี้ครอบคลุมการตั้งค่า, การจัดการ policy, และการประยุกต์ใช้จริง.
+
+### [เชี่ยวชาญความปลอดภัยของเอกสารใน Java: การลบวลีที่ตรงกันและ Rasterization ขั้นสูงด้วย GroupDocs.Redaction](/redaction/java/advanced-redaction/groupdocs-redaction-java-document-security/)
+เรียนรู้วิธีปกป้องข้อมูลที่ละเอียดอ่อนในเอกสารโดยใช้ GroupDocs.Redaction สำหรับ Java. นำการลบวลีที่ตรงกันและตัวเลือก rasterization ขั้นสูงไปใช้ได้อย่างราบรื่น.
+
+**อัปเดตล่าสุด:** 2026-11-28  
 **ทดสอบกับ:** GroupDocs.Redaction 7.0 (latest)  
 **ผู้เขียน:** GroupDocs
+
+```java
+package com.example.redaction;
+
+import com.groupdocs.redaction.redaction.RedactionHandler;
+import com.groupdocs.redaction.redaction.RedactionInfo;
+import com.groupdocs.redaction.redaction.RedactionResult;
+
+public class CustomRedactionHandler implements RedactionHandler {
+    @Override
+    public RedactionResult handle(RedactionInfo info) {
+        // Example: block redaction of any term containing "CONFIDENTIAL"
+        if (info.getText().contains("CONFIDENTIAL")) {
+            return RedactionResult.reject("Proprietary term detected");
+        }
+        // Otherwise, approve the redaction
+        return RedactionResult.approve();
+    }
+}
+```
+
+## บทแนะนำที่เกี่ยวข้อง
+
+- [ทำความเข้าใจ Custom Format Handlers ใน Java สำหรับ Groupdocs Redaction](/redaction/java/format-handling/implement-custom-format-handlers-java-groupdocs-redaction/)
+- [คู่มือ Java Redaction ของ Groupdocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+- [การบันทึกขั้นสูงสำหรับ Groupdocs Redaction Java](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)

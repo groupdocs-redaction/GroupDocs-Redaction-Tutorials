@@ -1,102 +1,205 @@
 ---
-date: 2026-04-10
-description: تعلم كيفية تنفيذ معالج تعديل مخصص بلغة Java لـ GroupDocs.Redaction، وتطبيق
-  سياسات التعديل، والردود الراجعة، والتعديل المدعوم بالذكاء الاصطناعي في تطبيقات Java
-  الخاصة بك.
+date: 2026-11-28
+description: تعلم كيفية تنفيذ custom redaction handler java لـ GroupDocs.Redaction،
+  وتطبيق السياسات، callbacks، و AI‑assisted redaction في تطبيقات Java.
 keywords:
 - custom redaction handler java
 - groupdocs redaction java
-- redaction policies java
-title: معالج التعتيم المخصص بلغة جافا لـ GroupDocs.Redaction
+- java redaction handler
+- custom redaction java
+lastmod: 2026-11-28
+og_description: نفّذ custom redaction handler java لـ GroupDocs.Redaction، ودمج الخدمات
+  الخارجية، واستخدام AI‑assisted redaction. اتبع تعليمات خطوة بخطوة وأفضل الممارسات.
+og_image_alt: Guide showing Java code and GroupDocs.Redaction workflow for custom
+  redaction handler
+og_title: كيفية تنفيذ custom redaction handler java مع GroupDocs
+schemas:
+- author: GroupDocs
+  dateModified: '2026-11-28'
+  description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  headline: How to implement a custom redaction handler java with GroupDocs
+  type: TechArticle
+- description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  name: How to implement a custom redaction handler java with GroupDocs
+  steps:
+  - name: Check `info.getText()` against a proprietary regular expression.
+    text: Check `info.getText()` against a proprietary regular expression.
+  - name: Call an external REST service to verify whether the term is confidential.
+    text: Call an external REST service to verify whether the term is confidential.
+  - name: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+    text: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+  type: HowTo
+- questions:
+  - answer: Yes, the handler is just a Java class, so you can register it in any Java‑based
+      service, including Spring Boot or Jakarta EE applications.
+    question: Can I use a custom redaction handler in a web application?
+  - answer: Absolutely—provide the password when opening the document; the engine
+      will decrypt it before invoking your handler.
+    question: Does the handler work with password‑protected PDFs?
+  - answer: The handler runs element‑by‑element, so memory impact is minimal. For
+      very large files, consider streaming the document to keep the footprint low.
+    question: How does the handler affect memory usage?
+  - answer: You can create a composite handler that delegates to several sub‑handlers,
+      but you must manage the order of execution manually.
+    question: Is it possible to chain multiple custom handlers?
+  - answer: The custom handler API has been stable since version 6.0; any later release
+      (including 7.0) supports it fully.
+    question: What version of GroupDocs.Redaction is required?
+  type: FAQPage
+tags:
+- custom redaction
+- GroupDocs.Redaction
+- java document processing
+- redaction handler
+- compliance
+title: كيفية تنفيذ custom redaction handler java مع GroupDocs
 type: docs
 url: /ar/java/advanced-redaction/
 weight: 9
 ---
 
-# مُعالج إخفاء مخصص Java لـ GroupDocs.Redaction
+# كيفية تنفيذ معالج إخفاء مخصص java مع GroupDocs
 
-في هذا الدليل ستكتشف **how to create a custom redaction handler Java** التي تتصل مباشرةً بـ GroupDocs.Redaction. سنستعرض لماذا ومتى وكيفية توسيع محرك الإخفاء المدمج حتى تتمكن من تلبية متطلبات الامتثال المعقدة، والدمج مع مصادر البيانات الخارجية، وإضافة منطق اتخاذ القرار المدفوع بالذكاء الاصطناعي. سواءً كنت تبني بوابة مستندات آمنة، أو خط أنابيب امتثال آلي، أو حل تتبع تدقيق مخصص، فإن إتقان مُعالج الإخفاء المخصص يمنحك التحكم الكامل فيما يتم إخفاؤه وكيفية ذلك.
+في هذا الدرس ستتعلم **كيفية تنفيذ معالج إخفاء مخصص java** الذي يندمج مباشرةً مع GroupDocs.Redaction. سنستكشف لماذا قد تحتاج إلى معالج مخصص، ومتى يكون الخيار المناسب، وإرشادات خطوة بخطوة لتوسيع المحرك المدمج. سواءً كنت تبني بوابة مستندات آمنة، أو خط أنابيب امتثال مؤتمت، أو حل تدقيق مخصص، فإن إتقان معالج الإخفاء المخصص يمنحك السيطرة الكاملة على ما يتم إخفاؤه وكيفية ذلك.
 
 ## إجابات سريعة
-- **What is a custom redaction handler Java?** فئة مكوّن إضافي تعترض طلبات الإخفاء، تطبق منطقًا مخصصًا، وتعيد النتيجة النهائية للإخفاء.  
-- **Why use it?** للتعامل مع أنماط البيانات المملوكة، استدعاء الخدمات الخارجية، أو تطبيق نماذج الذكاء الاصطناعي التي لا يدعمها المحرك الجاهز.  
-- **Do I need a license?** نعم—GroupDocs.Redaction يتطلب ترخيصًا صالحًا للاستخدام في الإنتاج.  
-- **Which Java version is supported?** Java 8 أو أعلى (يوصى بـ Java 11).  
-- **Can I combine it with callbacks?** بالطبع—يمكن للنداءات العكسية (callbacks) تشغيل المُعالج المخصص لكل عنصر من المستند.
+- **ما هو معالج إخفاء مخصص java؟** هو فئة plug‑in تقوم باعتراض طلبات الإخفاء، وتطبق المنطق الخاص بك، وتعيد النتيجة النهائية.  
+- **لماذا تستخدمه؟** للتعامل مع أنماط البيانات المملوكة، أو استدعاء خدمات خارجية، أو تطبيق نماذج AI التي لا يدعمها المحرك الجاهز.  
+- **هل أحتاج إلى ترخيص؟** نعم—GroupDocs.Redaction يتطلب ترخيصًا صالحًا للاستخدام في الإنتاج.  
+- **ما نسخة Java المدعومة؟** Java 8 أو أعلى (يوصى بـ Java 11).  
+- **هل يمكنني دمجه مع callbacks؟** بالطبع—يمكن للـ callbacks تفعيل المعالج المخصص لكل عنصر من عناصر المستند.
 
-## ما هو custom redaction handler Java؟
-إن **custom redaction handler Java** هو تنفيذ معرف من قبل المستخدم لواجهة `RedactionHandler` (أو القاعدة المجردة لها) التي تستقبل كل طلب إخفاء، وتسمح لك بفحص المحتوى، وتقرر ما إذا كان سيتم الموافقة على الإخفاء أو تعديله أو رفضه. هذه النقطة المثالية للسيناريوهات مثل:
-- إخفاء البيانات التي تطابق نمط regex مملوك غير مغطى بالسياسات الافتراضية.  
-- استعلام قاعدة بيانات سرية للتحقق مما إذا كان يجب إخفاء مصطلح معين.  
-- تشغيل نموذج تعلم آلي يصنف المعلومات الحساسة في الوقت الفعلي.  
+## ما هو معالج إخفاء مخصص java؟
+معالج إخفاء مخصص java هو تنفيذ معرف من قبل المستخدم لواجهة `RedactionHandler` (أو القاعدة المجردة الخاصة بها) يتلقى كل طلب إخفاء، يسمح لك بفحص المحتوى، ويقرر ما إذا كان سيوافق، أو يغيّر، أو يرفض الإخفاء. هذه النقطة المثالية للسيناريوهات مثل أنماط regex مملوكة، أو التحقق المدعوم بقاعدة بيانات، أو تصنيف التعلم الآلي في الوقت الحقيقي.  
 
-## لماذا استخدام مُعالج مخصص مع GroupDocs.Redaction؟
-- **Compliance flexibility:** تلبية اللوائح الخاصة بالصناعة (HIPAA، GDPR، PCI‑DSS) التي تتطلب قواعد إخفاء مخصصة.  
-- **Business logic integration:** ربط قرارات الإخفاء بخدمات تقييم المخاطر الحالية لديك.  
-- **Performance tuning:** تخطي الفحص غير الضروري عن طريق اختصار مسار الإخفاء.  
-- **AI assistance:** دمج نماذج اللغة الطبيعية لاكتشاف معلومات تعريفية شخصية (PII)، معلومات صحية شخصية (PHI)، أو بنود سرية تلقائيًا.  
+واجهة `RedactionHandler` تعرف طريقة واحدة `handle(RedactionInfo info)`. **RedactionInfo يحتوي على تفاصيل حول العنصر الذي يتم إخفاؤه، مثل النص، الموقع، والنوع.** عندما يعالج المحرك مستندًا، ينشئ كائن `RedactionInfo` لكل عنصر يطابق سياسة معينة ويمرره إلى معالجك. يمكنك بعد ذلك إرجاع `RedactionInfo` معدل، أو وضع علامة على العنصر كآمن، أو رمي استثناء لإلغاء العملية.
+
+## لماذا تستخدم معالجًا مخصصًا مع GroupDocs.Redaction؟
+استخدام معالج مخصص يمنحك مرونة الامتثال، وتكامل منطق الأعمال، وتحسين الأداء، ومساعدة AI—كل ذلك في مكان واحد. يتيح لك تخصيص سلوك الإخفاء ليتطابق مع متطلبات تنظيمية محددة، واستدعاء خدمات خارجية للتحقق، وتحسين المعالجة بتجاوز الفحوص غير الضرورية، مما يحسن الإنتاجية مع الحفاظ على معايير حماية البيانات الصارمة.  
+
+- **مرونة الامتثال:** تلبية متطلبات HIPAA، GDPR، أو PCI‑DSS التي تتطلب قواعد إخفاء مخصصة.  
+- **تكامل منطق الأعمال:** ربط قرارات الإخفاء بخدمات تقييم المخاطر أو قواعد بيانات التدقيق.  
+- **تحسين الأداء:** تجاوز الفحص غير الضروري عن طريق اختصار خط الأنابيب للمحتوى المعروف الآمن.  
+- **مساعدة AI:** دمج نماذج اللغة الطبيعية لاكتشاف PII، PHI، أو البنود السرية تلقائيًا.  
+
+GroupDocs.Redaction يدعم **50+ صيغ إدخال وإخراج** ويمكنه معالجة مستندات مئات الصفحات دون تحميل الملف بالكامل في الذاكرة، مما يجعله أساسًا صلبًا لخطوط أنابيب الامتثال عالية الإنتاجية.
 
 ## المتطلبات المسبقة
 - GroupDocs.Redaction for Java (أحدث إصدار ثابت).  
 - بيئة تطوير Java 8 أو أحدث (IDE، Maven/Gradle).  
 - ترخيص صالح لـ GroupDocs.Redaction (تتوفر تراخيص مؤقتة للاختبار).  
 
-## دليل خطوة بخطوة
+## كيفية إنشاء وتسجيل معالج إخفاء مخصص java
+يوضح هذا القسم الخطوات المطلوبة لبناء معالج إخفاء مخصص وجعل محرك الإخفاء على علم به. ستتعلم كيفية إضافة مكتبة GroupDocs.Redaction إلى مشروعك، تنفيذ فئة المعالج، تكوين RedactionOptions، وإنشاء RedactionEngine بمنطقك المخصص، مع ضمان استدعاء المعالج أثناء معالجة المستند.
 
-### الخطوة 1: إعداد تبعية Maven/Gradle
-أضف قطعة GroupDocs.Redaction إلى مشروعك. هذه الخطوة لا تتغير عن الإعداد الأساسي، لكنها ضرورية قبل أن تتمكن من تسجيل مُعالج مخصص.
+### كيف تقوم بإعداد تبعية Maven/Gradle؟
+أضف عنصر GroupDocs.Redaction إلى ملف `pom.xml` أو `build.gradle` الخاص بمشروعك. تقوم التبعية بجلب جميع الثنائيات المطلوبة والمكتبات المتعاقبة، مما يضمن أن المحرك يمكنه العثور على المعالج وقت التشغيل. بعد تحديث مشروعك، ستظهر حزمة `com.groupdocs.redaction` في مسار الفئات الخاص بك.
 
-### الخطوة 2: إنشاء فئة المُعالج المخصص
-نفّذ واجهة `RedactionHandler` (أو امتد من `BaseRedactionHandler`). داخل طريقة `handle`، يمكنك فحص كائن `RedactionInfo`، استدعاء الخدمات الخارجية، أو تطبيق نماذج الذكاء الاصطناعي.  
-*احتفظ بالكود الأصلي دون تعديل؛ المثال أدناه مقدم للسياق فقط.*
+### كيف تقوم بتنفيذ فئة المعالج المخصص؟
+واجهة `RedactionHandler` هي نقطة الدخول. نفّذ طريقة `handle`، افحص `RedactionInfo` المزوَّدة، وطبق منطقك المخصص.  
 
-### الخطوة 3: تسجيل المُعالج مع محرك الإخفاء
-عند إنشاء كائن `RedactionEngine`، مرّر مثيل المُعالج الخاص بك عبر كائن `RedactionOptions`. هذا يخبر GroupDocs.Redaction بتنفيذ المنطق الخاص بك أثناء المعالجة.
+> **Definition anchor:** `RedactionHandler` هو العقد الوظيفي الذي يتيح لك التدخل في سير عمل الإخفاء.  
 
-### الخطوة 4: تطبيق سياسة إخفاء وتشغيل المحرك
-أنشئ `RedactionPolicy` تشير إلى المُعالج المخصص، ثم استدعِ `engine.redact(document, policy)`. سيقوم المحرك الآن بتنفيذ المنطق المخصص الخاص بك لكل عنصر مطابق.
+داخل `handle`، قد تقوم بـ:  
 
-### الخطوة 5: الاختبار والتحقق
-شغّل اختبارات وحدة تغذي مستندات تحتوي على بيانات قياسية وحساسة مخصصة. تحقق من أن المخرجات تتطابق مع التوقعات وأن المُعالج يسجل التفاصيل المناسبة (استخدم دليل التسجيل المتقدم المرتبط أدناه للحصول على رؤية أعمق).
+1. التحقق من `info.getText()` مقابل تعبير عادي مملوك.  
+2. استدعاء خدمة REST خارجية للتحقق مما إذا كان المصطلح سريًا.  
+3. استدعاء نموذج TensorFlow أو PyTorch لتصنيف المقتطف كـ PPI.  
+
+أرجع كائن `RedactionInfo` (قد يكون معدلًا)؛ سيطبق المحرك الإخفاء النهائي بناءً على القيمة المرجعة.
+
+### كيف تقوم بتسجيل المعالج مع محرك Redaction؟
+أنشئ كائن `RedactionOptions`، عيّن معالجك عبر `options.setHandler(new MyCustomHandler())`، ثم مرّر الخيارات عند إنشاء `RedactionEngine`. **RedactionOptions يكوّن سلوك المحرك، بما في ذلك المعالج المخصص، إعدادات الإخراج، ومعلمات المعالجة الأخرى.** هذا يخبر GroupDocs.Redaction باستدعاء منطقك أثناء المعالجة.  
+
+> **Definition anchor:** `RedactionEngine` هو المكوّن الأساسي الذي ينسق فحص المستند، تقييم السياسات، وتنفيذ الإخفاء.
+
+### كيف تطبق سياسة إخفاء وتشغل المحرك؟
+عرّف `RedactionPolicy` التي تشير إلى المعالج المخصص، أضف أي قواعد مدمجة أو مخصصة، واستدعِ `engine.redact(document, policy)`. يتنقل المحرك عبر كل عنصر مطابق، يستدعي معالجك، ويكتب النتيجة المخبأة إلى الموقع المستهدف.
+
+### كيف تختبر وتتحقق من المعالج المخصص؟
+أنشئ اختبارات وحدة تحمل مستندات تحتوي على بيانات حساسة قياسية ومخصصة. بعد الإخفاء، قارن ملف الإخراج مع قاعدة مرجعية متوقعة باستخدام مقارنة ثنائية أو فحص بصري. فعّل تسجيل متقدم (انظر الدرس المرتبط) لالتقاط تفاصيل استدعاء المعالج، أوقات الاستجابة، وأي أخطاء عادت من الخدمات الخارجية.
 
 ## المشكلات الشائعة والحلول
-- **Handler not invoked:** تأكد من أن المُعالج مرفق بشكل صحيح بـ `RedactionOptions` وأن السياسة تشير إليه.  
-- **Performance bottleneck:** إذا كان استدعاء الخدمة الخارجية بطيئًا، فكر في تخزين النتائج مؤقتًا أو تجميع الطلبات.  
-- **AI model integration errors:** تحقق من أن تنسيق إدخال النموذج يتطابق مع النص المستخرج بواسطة GroupDocs.Redaction.  
+- **المعالج غير مُستدعى:** تحقق من أن `RedactionOptions.setHandler()` تم استدعاؤه قبل إنشاء المحرك وأن السياسة تشير إلى المعالج.  
+- **عنق زجاجة الأداء:** خزن نتائج الخدمات الخارجية مؤقتًا أو اجمع الطلبات لتقليل الكمون.  
+- **أخطاء دمج نموذج AI:** تأكد من أن تنسيق إدخال النموذج يتطابق مع النص العادي المستخرج بواسطة GroupDocs.Redaction؛ قد تحتاج إلى تطبيع المسافات أو أحرف Unicode أولاً.  
 
-## الدروس المتاحة
+## الأسئلة المتكررة
 
-### [تنفيذ تسجيل متقدم في Java مع GroupDocs Redaction: دليل شامل](./advanced-logging-groupdocs-redaction-java/)
-### [دليل إخفاء Java: معالجة مستندات آمنة مع GroupDocs](./java-redaction-groupdocs-guide/)
-### [إتقان إخفاء المستندات في Java باستخدام GroupDocs.Redaction: دليل شامل للامتثال للخصوصية](./master-document-redaction-java-groupdocs-redaction/)
-### [إتقان إخفاء المستندات في Java مع GroupDocs.Redaction: دليل شامل](./master-document-redaction-groupdocs-redaction-java/)
-### [إتقان تقنيات الإخفاء مع GroupDocs.Redaction لـ Java: دليل خطوة بخطوة](./master-redaction-groupdocs-java-guide/)
-### [إتقان أمان المستندات في Java: إخفاء العبارات الدقيقة وتراستريزيشن متقدم مع GroupDocs.Redaction](./groupdocs-redaction-java-document-security/)
+**س: هل يمكنني استخدام معالج إخفاء مخصص في تطبيق ويب؟**  
+ج: نعم، المعالج مجرد فئة Java، لذا يمكنك تسجيله في أي خدمة مبنية على Java، بما في ذلك تطبيقات Spring Boot أو Jakarta EE.
+
+**س: هل يعمل المعالج مع ملفات PDF محمية بكلمة مرور؟**  
+ج: بالتأكيد—قم بتوفير كلمة المرور عند فتح المستند؛ سيقوم المحرك بفك تشفيره قبل استدعاء المعالج الخاص بك.
+
+**س: كيف يؤثر المعالج على استهلاك الذاكرة؟**  
+ج: يعمل المعالج عنصرًا تلو الآخر، لذا فإن تأثير الذاكرة يكون ضئيلًا. بالنسبة للملفات الكبيرة جدًا، فكر في تدفق المستند للحفاظ على البصمة منخفضة.
+
+**س: هل من الممكن ربط عدة معالجات مخصصة؟**  
+ج: يمكنك إنشاء معالج مركب يوزع إلى عدة معالجات فرعية، لكن يجب عليك إدارة ترتيب التنفيذ يدويًا.
+
+**س: ما نسخة GroupDocs.Redaction المطلوبة؟**  
+ج: واجهة برمجة التطبيقات للمعالج المخصص مستقرة منذ الإصدار 6.0؛ أي إصدار لاحق (بما في ذلك 7.0) يدعمها بالكامل.
 
 ## موارد إضافية
-- [توثيق GroupDocs.Redaction لـ Java](https://docs.groupdocs.com/redaction/java/)
-- [مرجع API لـ GroupDocs.Redaction لـ Java](https://reference.groupdocs.com/redaction/java/)
-- [تحميل GroupDocs.Redaction لـ Java](https://releases.groupdocs.com/redaction/java/)
+
+- [توثيق GroupDocs.Redaction للـ Java](https://docs.groupdocs.com/redaction/java/)
+- [مرجع API لـ GroupDocs.Redaction للـ Java](https://reference.groupdocs.com/redaction/java/)
+- [تحميل GroupDocs.Redaction للـ Java](https://releases.groupdocs.com/redaction/java/)
 - [منتدى GroupDocs.Redaction](https://forum.groupdocs.com/c/redaction/33)
 - [دعم مجاني](https://forum.groupdocs.com/)
 - [ترخيص مؤقت](https://purchase.groupdocs.com/temporary-license/)
 
-## الكلمات المفتاحية المستهدفة:
+## الدروس المتاحة
 
-**الكلمة المفتاحية الأساسية (أعلى أولوية):**  
-custom redaction handler java
+### [تنفيذ تسجيل متقدم في Java مع GroupDocs Redaction: دليل شامل](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)
+إتقان تقنيات التسجيل المتقدم باستخدام GroupDocs Redaction للـ Java. تعلم تنفيذ سجلات مخصصة، مراقبة إخفاءات المستندات بفعالية، وتحسين عملية تصحيح الأخطاء.
 
-**الكلمات المفتاحية الثانوية (دعم):**  
-Not specified
+### [دليل إخفاء Java: معالجة مستندات آمنة مع GroupDocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+إتقان إخفاء المستندات الآمن في Java باستخدام GroupDocs.Redaction. تعلم الإعداد، تطبيق السياسات، وتقنيات المعالجة لإدارة البيانات الحساسة.
 
-**استراتيجية دمج الكلمات المفتاحية:**
-1. الكلمة المفتاحية الأساسية: استخدمها 3-5 مرات (العنوان، الميتا، الفقرة الأولى، عنوان H2، النص).  
-2. الكلمات المفتاحية الثانوية: استخدمها 1-2 مرة لكل منها (العناوين، نص الفقرة).  
-3. يجب دمج جميع الكلمات المفتاحية بشكل طبيعي - إعطاء الأولوية للقراءة السهلة على عدد الكلمات.  
-4. إذا لم تتناسب كلمة مفتاحية طبيعيًا، استخدم صياغة معنوية أو تخطّها.
+### [إتقان إخفاء المستندات في Java باستخدام GroupDocs.Redaction: دليل شامل للامتثال للخصوصية](/redaction/java/advanced-redaction/master-document-redaction-java-groupdocs-redaction/)
+تعلم كيفية إخفاء المعلومات الحساسة من المستندات باستخدام GroupDocs.Redaction للـ Java. احمِ البيانات وتوافق مع القوانين الخصوصية بسهولة.
+
+### [إتقان إخفاء المستندات في Java مع GroupDocs.Redaction: دليل شامل](/redaction/java/advanced-redaction/master-document-redaction-groupdocs-redaction-java/)
+تعلم كيفية إخفاء المعلومات الحساسة من المستندات باستخدام GroupDocs.Redaction للـ Java. عزز أمان المستندات والخصوصية بفعالية.
+
+### [إتقان تقنيات الإخفاء مع GroupDocs.Redaction للـ Java: دليل خطوة بخطوة](/redaction/java/advanced-redaction/master-redaction-groupdocs-java-guide/)
+تعلم إخفاء البيانات الحساسة في المستندات باستخدام GroupDocs.Redaction للـ Java. يغطي هذا الدليل التكوين، إدارة السياسات، وتطبيقات عملية.
+
+### [إتقان أمان المستندات في Java: إخفاء العبارة الدقيقة وتراستريزيشن متقدم مع GroupDocs.Redaction](/redaction/java/advanced-redaction/groupdocs-redaction-java-document-security/)
+تعلم كيفية تأمين المعلومات الحساسة في المستندات باستخدام GroupDocs.Redaction للـ Java. نفّذ إخفاء العبارة الدقيقة وخيارات التراستريزيشن المتقدمة بسلاسة.
 
 ---
 
-**آخر تحديث:** 2026-04-10  
-**تم الاختبار مع:** GroupDocs.Redaction 7.0 (latest)  
+**آخر تحديث:** 2026-11-28  
+**تم الاختبار مع:** GroupDocs.Redaction 7.0 (أحدث)  
 **المؤلف:** GroupDocs
+
+```java
+package com.example.redaction;
+
+import com.groupdocs.redaction.redaction.RedactionHandler;
+import com.groupdocs.redaction.redaction.RedactionInfo;
+import com.groupdocs.redaction.redaction.RedactionResult;
+
+public class CustomRedactionHandler implements RedactionHandler {
+    @Override
+    public RedactionResult handle(RedactionInfo info) {
+        // Example: block redaction of any term containing "CONFIDENTIAL"
+        if (info.getText().contains("CONFIDENTIAL")) {
+            return RedactionResult.reject("Proprietary term detected");
+        }
+        // Otherwise, approve the redaction
+        return RedactionResult.approve();
+    }
+}
+```
+
+## دروس ذات صلة
+
+- [تنفيذ معالجات تنسيق مخصصة Java Groupdocs Redaction](/redaction/java/format-handling/implement-custom-format-handlers-java-groupdocs-redaction/)
+- [دليل إخفاء Java Groupdocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+- [تسجيل متقدم Groupdocs Redaction Java](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)

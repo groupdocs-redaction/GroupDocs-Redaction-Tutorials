@@ -1,91 +1,151 @@
 ---
-date: 2026-04-10
-description: Pelajari cara mengimplementasikan custom redaction handler Java untuk
-  GroupDocs.Redaction, menerapkan kebijakan redaksi, callback, dan redaksi berbantu
-  AI dalam aplikasi Java Anda.
+date: 2026-11-28
+description: Pelajari cara mengimplementasikan custom redaction handler java untuk
+  GroupDocs.Redaction, menerapkan policies, callbacks, dan AI‑assisted redaction dalam
+  aplikasi Java.
 keywords:
 - custom redaction handler java
 - groupdocs redaction java
-- redaction policies java
-title: Penangan Redaksi Kustom Java untuk GroupDocs.Redaction
+- java redaction handler
+- custom redaction java
+lastmod: 2026-11-28
+og_description: Implementasikan custom redaction handler java untuk GroupDocs.Redaction,
+  integrasikan external services, dan gunakan AI‑assisted redaction. Ikuti petunjuk
+  step‑by‑step serta best practices.
+og_image_alt: Guide showing Java code and GroupDocs.Redaction workflow for custom
+  redaction handler
+og_title: Cara mengimplementasikan custom redaction handler java dengan GroupDocs
+schemas:
+- author: GroupDocs
+  dateModified: '2026-11-28'
+  description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  headline: How to implement a custom redaction handler java with GroupDocs
+  type: TechArticle
+- description: Learn how to implement a custom redaction handler java for GroupDocs.Redaction,
+    apply policies, callbacks, and AI‑assisted redaction in Java applications.
+  name: How to implement a custom redaction handler java with GroupDocs
+  steps:
+  - name: Check `info.getText()` against a proprietary regular expression.
+    text: Check `info.getText()` against a proprietary regular expression.
+  - name: Call an external REST service to verify whether the term is confidential.
+    text: Call an external REST service to verify whether the term is confidential.
+  - name: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+    text: Invoke a TensorFlow or PyTorch model to classify the snippet as PII.
+  type: HowTo
+- questions:
+  - answer: Yes, the handler is just a Java class, so you can register it in any Java‑based
+      service, including Spring Boot or Jakarta EE applications.
+    question: Can I use a custom redaction handler in a web application?
+  - answer: Absolutely—provide the password when opening the document; the engine
+      will decrypt it before invoking your handler.
+    question: Does the handler work with password‑protected PDFs?
+  - answer: The handler runs element‑by‑element, so memory impact is minimal. For
+      very large files, consider streaming the document to keep the footprint low.
+    question: How does the handler affect memory usage?
+  - answer: You can create a composite handler that delegates to several sub‑handlers,
+      but you must manage the order of execution manually.
+    question: Is it possible to chain multiple custom handlers?
+  - answer: The custom handler API has been stable since version 6.0; any later release
+      (including 7.0) supports it fully.
+    question: What version of GroupDocs.Redaction is required?
+  type: FAQPage
+tags:
+- custom redaction
+- GroupDocs.Redaction
+- java document processing
+- redaction handler
+- compliance
+title: Cara mengimplementasikan custom redaction handler java dengan GroupDocs
 type: docs
 url: /id/java/advanced-redaction/
 weight: 9
 ---
 
-# Penangan Redaksi Kustom Java untuk GroupDocs.Redaction
+# Cara mengimplementasikan custom redaction handler java dengan GroupDocs
 
-Dalam panduan ini Anda akan menemukan **cara membuat custom redaction handler Java** yang terhubung langsung ke GroupDocs.Redaction. Kami akan menjelaskan mengapa, kapan, dan bagaimana memperluas mesin redaksi bawaan sehingga Anda dapat memenuhi persyaratan kepatuhan yang kompleks, mengintegrasikan dengan sumber data eksternal, dan menambahkan logika keputusan berbasis AI. Baik Anda membangun portal dokumen yang aman, pipeline kepatuhan otomatis, atau solusi audit‑trail kustom, menguasai custom redaction handler memberi Anda kontrol penuh atas apa yang di‑redaksi dan bagaimana.
+Dalam tutorial ini Anda akan belajar **how to implement a custom redaction handler java** yang terhubung langsung ke GroupDocs.Redaction. Kami akan menjelajahi mengapa Anda mungkin membutuhkan custom handler, kapan pilihan ini tepat, dan panduan langkah demi langkah untuk memperluas engine bawaan. Baik Anda membangun portal dokumen yang aman, pipeline kepatuhan otomatis, atau solusi audit‑trail khusus, menguasai custom redaction handler memberi Anda kontrol penuh atas apa yang disensor dan bagaimana.
 
 ## Jawaban Cepat
-- **Apa itu custom redaction handler Java?** Sebuah kelas plug‑in yang menangkap permintaan redaksi, menerapkan logika kustom, dan mengembalikan hasil redaksi akhir.  
-- **Mengapa menggunakannya?** Untuk menangani pola data proprietari, memanggil layanan eksternal, atau menerapkan model AI yang tidak didukung oleh mesin bawaan.  
-- **Apakah saya memerlukan lisensi?** Ya—GroupDocs.Redaction memerlukan lisensi yang valid untuk penggunaan produksi.  
-- **Versi Java mana yang didukung?** Java 8 atau lebih tinggi (Java 11 disarankan).  
-- **Bisakah saya menggabungkannya dengan callbacks?** Tentu—callbacks dapat memicu custom handler untuk setiap elemen dokumen.
+- **What is a custom redaction handler java?** Ini adalah kelas plug‑in yang mencegat permintaan redaksi, menerapkan logika Anda sendiri, dan mengembalikan hasil akhir.  
+- **Why use it?** Untuk menangani pola data proprietari, memanggil layanan eksternal, atau menerapkan model AI yang tidak didukung oleh engine bawaan.  
+- **Do I need a license?** Ya—GroupDocs.Redaction memerlukan lisensi yang valid untuk penggunaan produksi.  
+- **Which Java version is supported?** Java 8 atau lebih tinggi (Java 11 disarankan).  
+- **Can I combine it with callbacks?** Tentu—callback dapat memicu custom handler untuk setiap elemen dokumen.
 
-## Apa itu custom redaction handler Java?
-Sebuah **custom redaction handler Java** adalah implementasi yang didefinisikan pengguna dari antarmuka `RedactionHandler` (atau kelas dasar abstraknya) yang menerima setiap permintaan redaksi, memungkinkan Anda memeriksa konten, dan memutuskan apakah akan menyetujui, memodifikasi, atau menolak redaksi tersebut. Hook ini sangat cocok untuk skenario seperti:
+## Apa itu custom redaction handler java?
+Custom redaction handler java adalah implementasi yang didefinisikan pengguna dari antarmuka `RedactionHandler` (atau basis abstraknya) yang menerima setiap permintaan redaksi, memungkinkan Anda memeriksa konten, dan memutuskan apakah akan menyetujui, memodifikasi, atau menolak redaksi. Hook ini sempurna untuk skenario seperti pola regex proprietari, validasi berbasis basis data, atau klasifikasi pembelajaran mesin waktu nyata.
 
-- Meredaksi data yang cocok dengan pola regex proprietari yang tidak tercakup oleh kebijakan default.  
-- Menanyakan basis data rahasia untuk memverifikasi apakah suatu istilah harus disembunyikan.  
-- Menjalankan model pembelajaran mesin yang mengklasifikasikan informasi sensitif secara real‑time.  
+Antarmuka `RedactionHandler` mendefinisikan satu metode `handle(RedactionInfo info)`. **RedactionInfo berisi detail tentang elemen yang disensor, seperti teks, lokasi, dan tipe.** Ketika engine memproses dokumen, ia membuat objek `RedactionInfo` untuk setiap elemen yang cocok dengan kebijakan dan meneruskannya ke handler Anda. Anda kemudian dapat mengembalikan `RedactionInfo` yang dimodifikasi, menandai elemen sebagai aman, atau melempar pengecualian untuk membatalkan operasi.
 
 ## Mengapa menggunakan custom handler dengan GroupDocs.Redaction?
-- **Fleksibilitas kepatuhan:** Memenuhi regulasi industri‑spesifik (HIPAA, GDPR, PCI‑DSS) yang memerlukan aturan masking khusus.  
-- **Integrasi logika bisnis:** Mengaitkan keputusan redaksi dengan layanan penilaian risiko yang sudah ada.  
-- **Pengoptimalan kinerja:** Melewatkan pemindaian yang tidak diperlukan dengan memotong alur redaksi.  
-- **Bantuan AI:** Menyambungkan model bahasa alami untuk mendeteksi PII, PHI, atau klausul rahasia secara otomatis.
+Menggunakan custom handler memberi Anda fleksibilitas kepatuhan, integrasi logika bisnis, penyetelan kinerja, dan bantuan AI—semua dalam satu tempat. Ini memungkinkan Anda menyesuaikan perilaku redaksi agar sesuai dengan persyaratan regulasi tertentu, memanggil layanan eksternal untuk validasi, dan mengoptimalkan pemrosesan dengan melewatkan pemindaian yang tidak diperlukan, sehingga meningkatkan throughput sambil mempertahankan standar perlindungan data yang ketat.
+
+- **Compliance flexibility:** Memenuhi persyaratan HIPAA, GDPR, atau PCI‑DSS yang memerlukan aturan masking khusus.  
+- **Business‑logic integration:** Menghubungkan keputusan redaksi ke layanan penilaian risiko atau basis data audit Anda.  
+- **Performance tuning:** Melewati pemindaian yang tidak diperlukan dengan memotong alur pipeline untuk konten yang diketahui aman.  
+- **AI assistance:** Menyambungkan model bahasa alami untuk mendeteksi PII, PHI, atau klausa rahasia secara otomatis.  
+
+GroupDocs.Redaction mendukung **lebih dari 50 format input dan output** dan dapat memproses dokumen ratusan halaman tanpa memuat seluruh file ke memori, menjadikannya fondasi yang kuat untuk pipeline kepatuhan berkecepatan tinggi.
 
 ## Prasyarat
 - GroupDocs.Redaction untuk Java (rilis stabil terbaru).  
 - Lingkungan pengembangan Java 8 atau lebih baru (IDE, Maven/Gradle).  
 - Lisensi GroupDocs.Redaction yang valid (lisensi sementara tersedia untuk pengujian).  
 
-## Panduan Langkah‑per‑Langkah
+## Cara membuat dan mendaftarkan custom redaction handler java
+Bagian ini menjelaskan langkah-langkah yang diperlukan untuk membangun custom redaction handler dan membuat engine Redaction menyadarinya. Anda akan belajar cara menambahkan pustaka GroupDocs.Redaction ke proyek Anda, mengimplementasikan kelas handler, mengonfigurasi RedactionOptions, dan menginstansiasi RedactionEngine dengan logika khusus Anda, memastikan handler dipanggil selama pemrosesan dokumen.
 
-### Langkah 1: Siapkan dependensi Maven/Gradle
-Tambahkan artefak GroupDocs.Redaction ke proyek Anda. Langkah ini tidak berubah dari pengaturan dasar, tetapi penting sebelum Anda dapat mendaftarkan handler kustom.
+### Bagaimana cara menyiapkan dependensi Maven/Gradle?
+Tambahkan artefak GroupDocs.Redaction ke `pom.xml` atau `build.gradle` proyek Anda. Dependensi ini menarik semua binari dan pustaka transitive yang diperlukan, memastikan engine dapat menemukan handler pada saat runtime. Setelah menyegarkan proyek Anda, Anda akan melihat paket `com.groupdocs.redaction` di classpath Anda.
 
-### Langkah 2: Buat kelas handler kustom
-Implementasikan antarmuka `RedactionHandler` (atau turunkan `BaseRedactionHandler`). Di dalam metode `handle`, Anda dapat memeriksa objek `RedactionInfo`, memanggil layanan eksternal, atau menerapkan model AI.  
-*Keep the original code unchanged; the example below is provided for context only.*
+### Bagaimana cara mengimplementasikan kelas custom handler?
+Antarmuka `RedactionHandler` adalah titik masuk. Implementasikan metode `handle`, periksa `RedactionInfo` yang diberikan, dan terapkan logika khusus Anda.  
 
-### Langkah 3: Daftarkan handler dengan mesin Redaction
-Saat Anda menginstansiasi `RedactionEngine`, berikan instance handler Anda melalui objek `RedactionOptions`. Ini memberi tahu GroupDocs.Redaction untuk memanggil logika Anda selama pemrosesan.
+> **Definition anchor:** `RedactionHandler` adalah kontrak fungsional yang memungkinkan Anda campur tangan dalam alur kerja redaksi.  
 
-### Langkah 4: Terapkan kebijakan redaksi dan jalankan mesin
-Buat `RedactionPolicy` yang merujuk ke handler kustom, lalu panggil `engine.redact(document, policy)`. Mesin kini akan mengeksekusi logika kustom Anda untuk setiap elemen yang cocok.
+Di dalam `handle`, Anda mungkin:  
 
-### Langkah 5: Uji dan verifikasi
-Jalankan unit test yang memasukkan dokumen berisi data standar maupun data sensitif kustom. Verifikasi bahwa output sesuai harapan dan bahwa handler mencatat detail yang tepat (gunakan tutorial logging lanjutan yang ditautkan di bawah untuk wawasan lebih mendalam).
+1. Memeriksa `info.getText()` terhadap ekspresi reguler proprietari.  
+2. Memanggil layanan REST eksternal untuk memverifikasi apakah istilah tersebut bersifat rahasia.  
+3. Memanggil model TensorFlow atau PyTorch untuk mengklasifikasikan potongan teks sebagai PII.  
 
-## Masalah Umum dan Solusi
-- **Handler tidak dipanggil:** Pastikan handler terpasang dengan benar pada `RedactionOptions` dan kebijakan merujuk kepadanya.  
-- **Bottleneck kinerja:** Jika panggilan layanan eksternal lambat, pertimbangkan caching hasil atau memproses batch permintaan.  
-- **Kesalahan integrasi model AI:** Pastikan format input model sesuai dengan teks yang diekstrak oleh GroupDocs.Redaction.  
+Kembalikan objek `RedactionInfo` (yang mungkin telah diubah); engine kemudian akan menerapkan redaksi akhir berdasarkan nilai kembali Anda.
 
-## Tutorial yang Tersedia
+### Bagaimana cara mendaftarkan handler dengan engine Redaction?
+Buat instance `RedactionOptions`, atur handler Anda melalui `options.setHandler(new MyCustomHandler())`, lalu berikan opsi tersebut saat membangun `RedactionEngine`. **RedactionOptions mengonfigurasi perilaku engine, termasuk custom handler, pengaturan output, dan parameter pemrosesan lainnya.** Ini memberi tahu GroupDocs.Redaction untuk memanggil logika Anda selama pemrosesan.  
 
-### [Implementasi Logging Tingkat Lanjut dalam Java dengan GroupDocs Redaction&#58; Panduan Komprehensif](./advanced-logging-groupdocs-redaction-java/)
-Kuasi teknik logging lanjutan menggunakan GroupDocs Redaction untuk Java. Pelajari cara mengimplementasikan logger kustom, memantau redaksi dokumen secara efektif, dan mengoptimalkan proses debugging Anda.
+> **Definition anchor:** `RedactionEngine` adalah komponen inti yang mengatur pemindaian dokumen, evaluasi kebijakan, dan eksekusi redaksi.
 
-### [Panduan Redaksi Java&#58; Pemrosesan Dokumen Aman dengan GroupDocs](./java-redaction-groupdocs-guide/)
-Kuasi redaksi dokumen aman dalam Java menggunakan GroupDocs.Redaction. Pelajari penyiapan, penerapan kebijakan, dan teknik pemrosesan untuk manajemen data sensitif.
+### Bagaimana cara menerapkan kebijakan redaksi dan menjalankan engine?
+Definisikan `RedactionPolicy` yang merujuk ke custom handler, tambahkan aturan bawaan atau khusus, dan panggil `engine.redact(document, policy)`. Engine akan mengiterasi setiap elemen yang cocok, memanggil handler Anda, dan menulis output yang disensor ke lokasi target.
 
-### [Menguasai Redaksi Dokumen dalam Java Menggunakan GroupDocs.Redaction&#58; Panduan Komprehensif untuk Kepatuhan Privasi](./master-document-redaction-java-groupdocs-redaction/)
-Pelajari cara meredaksi informasi sensitif dari dokumen menggunakan GroupDocs.Redaction untuk Java. Lindungi data dan patuhi undang‑undang privasi dengan mudah.
+### Bagaimana cara menguji dan memverifikasi custom handler?
+Buat unit test yang memuat dokumen berisi data standar dan data sensitif khusus. Setelah redaksi, bandingkan file output dengan baseline yang diharapkan menggunakan perbedaan biner atau inspeksi visual. Aktifkan logging lanjutan (lihat tutorial yang ditautkan) untuk menangkap detail pemanggilan handler, waktu respons, dan kesalahan apa pun yang dikembalikan oleh layanan eksternal.
 
-### [Menguasai Redaksi Dokumen dalam Java dengan GroupDocs.Redaction&#58; Panduan Komprehensif](./master-document-redaction-groupdocs-redaction-java/)
-Pelajari cara meredaksi informasi sensitif dari dokumen menggunakan GroupDocs.Redaction untuk Java. Tingkatkan keamanan dan privasi dokumen secara efektif.
+## Masalah umum dan solusi
+- **Handler not invoked:** Verifikasi bahwa `RedactionOptions.setHandler()` dipanggil sebelum konstruksi engine dan kebijakan merujuk ke handler.  
+- **Performance bottleneck:** Cache hasil dari layanan eksternal atau batch permintaan untuk mengurangi latensi.  
+- **AI model integration errors:** Pastikan format input model cocok dengan teks polos yang diekstrak oleh GroupDocs.Redaction; Anda mungkin perlu menormalkan spasi atau karakter Unicode terlebih dahulu.  
 
-### [Menguasai Teknik Redaksi dengan GroupDocs.Redaction untuk Java&#58; Panduan Langkah‑per‑Langkah](./master-redaction-groupdocs-java-guide/)
-Pelajari cara meredaksi data sensitif dalam dokumen menggunakan GroupDocs.Redaction untuk Java. Panduan ini mencakup konfigurasi, manajemen kebijakan, dan aplikasi praktis.
+## Pertanyaan yang sering diajukan
 
-### [Menguasai Keamanan Dokumen dalam Java&#58; Redaksi Frasa Tepat dan Rasterisasi Tingkat Lanjut dengan GroupDocs.Redaction](./groupdocs-redaction-java-document-security/)
-Pelajari cara mengamankan informasi sensitif dalam dokumen menggunakan GroupDocs.Redaction untuk Java. Implementasikan redaksi frasa tepat dan opsi rasterisasi lanjutan secara mulus.
+**Q: Bisakah saya menggunakan custom redaction handler dalam aplikasi web?**  
+A: Ya, handler hanyalah kelas Java, sehingga Anda dapat mendaftarkannya di layanan berbasis Java apa pun, termasuk aplikasi Spring Boot atau Jakarta EE.
 
-## Sumber Daya Tambahan
+**Q: Apakah handler bekerja dengan PDF yang dilindungi kata sandi?**  
+A: Tentu—berikan kata sandi saat membuka dokumen; engine akan mendekripsinya sebelum memanggil handler Anda.
+
+**Q: Bagaimana handler memengaruhi penggunaan memori?**  
+A: Handler berjalan elemen demi elemen, sehingga dampak memori minimal. Untuk file sangat besar, pertimbangkan streaming dokumen untuk menjaga jejak memori tetap rendah.
+
+**Q: Apakah memungkinkan menggabungkan beberapa custom handler?**  
+A: Anda dapat membuat handler komposit yang mendelegasikan ke beberapa sub‑handler, tetapi Anda harus mengelola urutan eksekusi secara manual.
+
+**Q: Versi GroupDocs.Redaction apa yang diperlukan?**  
+A: API custom handler telah stabil sejak versi 6.0; semua rilis selanjutnya (termasuk 7.0) mendukungnya sepenuhnya.
+
+## Sumber daya tambahan
 
 - [Dokumentasi GroupDocs.Redaction untuk Java](https://docs.groupdocs.com/redaction/java/)
 - [Referensi API GroupDocs.Redaction untuk Java](https://reference.groupdocs.com/redaction/java/)
@@ -94,22 +154,54 @@ Pelajari cara mengamankan informasi sensitif dalam dokumen menggunakan GroupDocs
 - [Dukungan Gratis](https://forum.groupdocs.com/)
 - [Lisensi Sementara](https://purchase.groupdocs.com/temporary-license/)
 
-## KATA KUNCI TARGET:
+## Tutorial yang Tersedia
 
-**Kata Kunci Utama (PRIORITAS TERTINGGI):**  
-custom redaction handler java
+### [Menerapkan logging lanjutan di Java dengan GroupDocs Redaction: panduan komprehensif](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)
+Master advanced logging techniques using GroupDocs Redaction for Java. Learn to implement custom loggers, monitor document redactions effectively, and optimize your debugging process.
 
-**Kata Kunci Sekunder (MENDUKUNG):**  
-Not specified
+### [Panduan redaksi Java: pemrosesan dokumen aman dengan GroupDocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+Master secure document redaction in Java using GroupDocs.Redaction. Learn setup, policy application, and processing techniques for sensitive data management.
 
-**Strategi Integrasi Kata Kunci:**
-1. Kata kunci utama: Gunakan 3-5 kali (judul, meta, paragraf pertama, heading H2, isi)  
-2. Kata kunci sekunder: Gunakan 1-2 kali masing‑masing (heading, isi teks)  
-3. Semua kata kunci harus diintegrasikan secara alami — prioritaskan keterbacaan dibandingkan jumlah kata kunci  
-4. Jika sebuah kata kunci tidak cocok secara alami, gunakan variasi semantik atau lewati  
+### [Menguasai redaksi dokumen di Java menggunakan GroupDocs.Redaction: panduan komprehensif untuk kepatuhan privasi](/redaction/java/advanced-redaction/master-document-redaction-java-groupdocs-redaction/)
+Learn to redact sensitive information from documents using GroupDocs.Redaction for Java. Protect data and comply with privacy laws effortlessly.
+
+### [Menguasai redaksi dokumen di Java dengan GroupDocs.Redaction: panduan komprehensif](/redaction/java/advanced-redaction/master-document-redaction-groupdocs-redaction-java/)
+Learn how to redact sensitive information from documents using GroupDocs.Redaction for Java. Enhance document security and privacy effectively.
+
+### [Menguasai Teknik Redaksi dengan GroupDocs.Redaction untuk Java: Panduan Langkah‑per‑Langkah](/redaction/java/advanced-redaction/master-redaction-groupdocs-java-guide/)
+Learn to redact sensitive data in documents using GroupDocs.Redaction for Java. This guide covers configuration, policy management, and practical applications.
+
+### [Menguasai Keamanan Dokumen di Java: Redaksi Frasa Tepat dan Rasterisasi Lanjutan dengan GroupDocs.Redaction](/redaction/java/advanced-redaction/groupdocs-redaction-java-document-security/)
+Learn how to secure sensitive information in documents using GroupDocs.Redaction for Java. Implement exact phrase redaction and advanced rasterization options seamlessly.
 
 ---
 
-**Terakhir Diperbarui:** 2026-04-10  
+**Terakhir Diperbarui:** 2026-11-28  
 **Diuji Dengan:** GroupDocs.Redaction 7.0 (latest)  
 **Penulis:** GroupDocs
+
+```java
+package com.example.redaction;
+
+import com.groupdocs.redaction.redaction.RedactionHandler;
+import com.groupdocs.redaction.redaction.RedactionInfo;
+import com.groupdocs.redaction.redaction.RedactionResult;
+
+public class CustomRedactionHandler implements RedactionHandler {
+    @Override
+    public RedactionResult handle(RedactionInfo info) {
+        // Example: block redaction of any term containing "CONFIDENTIAL"
+        if (info.getText().contains("CONFIDENTIAL")) {
+            return RedactionResult.reject("Proprietary term detected");
+        }
+        // Otherwise, approve the redaction
+        return RedactionResult.approve();
+    }
+}
+```
+
+## Tutorial Terkait
+
+- [Menerapkan Custom Format Handlers Java Groupdocs Redaction](/redaction/java/format-handling/implement-custom-format-handlers-java-groupdocs-redaction/)
+- [Panduan Redaksi Java Groupdocs](/redaction/java/advanced-redaction/java-redaction-groupdocs-guide/)
+- [Logging Lanjutan Groupdocs Redaction Java](/redaction/java/advanced-redaction/advanced-logging-groupdocs-redaction-java/)
