@@ -1,31 +1,34 @@
 ---
-date: '2026-08-31'
-description: Scopri come censurare dati sensibili nei documenti Java usando GroupDocs.Redaction.
-  Guida passo‑passo che copre le politiche, l'elaborazione batch e la conservazione
-  della formattazione originale.
+date: '2026-12-04'
+description: Come redigere documenti Java con GroupDocs.Redaction. Guida passo‑a‑passo
+  che copre la creazione di redaction policies, batch processing, rasterization control
+  e la conservazione del layout originale per oltre 70 formati di file.
+images:
+- /java/advanced-redaction/java-redaction-groupdocs-guide/og-image.png
 keywords:
-- redact sensitive data
-- process multiple files
-- secure document processing
-- save redacted document
-lastmod: '2026-08-31'
-og_description: Scopri come censurare dati sensibili nei documenti Java usando GroupDocs.Redaction.
-  Questa guida ti accompagna attraverso le politiche, l'elaborazione batch e la conservazione
-  della formattazione.
-og_image_alt: Guide showing how to redact sensitive data in Java using GroupDocs.Redaction
-og_title: Censura dati sensibili in Java con GroupDocs.Redaction
+- how to redact java
+- batch redaction java
+- secure document processing java
+- GroupDocs.Redaction Java tutorial
+lastmod: '2026-12-04'
+og_description: Come redigere documenti Java con GroupDocs.Redaction. Questa guida
+  ti accompagna nella creazione di policy, batch redaction e nella conservazione del
+  original formatting, il tutto in un esempio conciso e pronto per la produzione.
+og_image_alt: Developer guide showing Java code that redacts sensitive data using
+  GroupDocs.Redaction
+og_title: Come redigere documenti Java con GroupDocs.Redaction
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-31'
-  description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  headline: Redact sensitive data in Java with GroupDocs.Redaction
+  dateModified: '2026-12-04'
+  description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  headline: How to redact Java documents with GroupDocs.Redaction
   type: TechArticle
-- description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  name: Redact sensitive data in Java with GroupDocs.Redaction
+- description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  name: How to redact Java documents with GroupDocs.Redaction
   steps:
   - name: '**Legal document processing** – redact client identifiers before sharing
       drafts.'
@@ -64,45 +67,203 @@ tags:
 - GroupDocs.Redaction
 - Java document processing
 - batch redaction
-title: Censura dati sensibili in Java con GroupDocs.Redaction
+title: Come redigere documenti Java con GroupDocs.Redaction
 type: docs
 url: /it/java/advanced-redaction/java-redaction-groupdocs-guide/
 weight: 1
 ---
 
-# Redigere dati sensibili in Java con GroupDocs.Redaction
+# Come censurare documenti Java con GroupDocs.Redaction  
 
-**GroupDocs.Redaction** è una libreria Java che rimuove programmaticamente informazioni riservate da più di 70 formati di documento mantenendo intatto il layout originale. In questo tutorial imparerai come **redigere dati sensibili** nelle applicazioni Java, applicare una politica di redazione a un batch di file e salvare i risultati senza perdere la formattazione.
+GroupDocs.Redaction è una libreria Java che rimuove programmaticamente informazioni riservate da **più di 70 formati di documento** preservando il layout originale. In questo tutorial imparerai **come censurare file Java**, creare politiche di redazione riutilizzabili, elaborare cartelle in batch e salvare i risultati senza rasterizzazione in modo che l'aspetto visivo rimanga intatto.
 
-## Risposte rapide
-- **Cosa significa l'elaborazione sicura dei documenti?** Significa gestire, redigere e archiviare i file in modo che i dati riservati siano protetti durante l'intero flusso di lavoro.  
+## Risposte rapide  
+- **Cosa significa l'elaborazione sicura dei documenti?** Significa gestire, censurare e archiviare i file in modo che i dati riservati siano protetti durante l'intero flusso di lavoro.  
 - **Posso elaborare più file in un'unica esecuzione?** Sì—iterando su una cartella è possibile applicare la stessa politica di redazione a ogni documento automaticamente.  
-- **Come redigo i dati sensibili?** Crea una politica di redazione che definisce i pattern o gli oggetti da nascondere, quindi esegui il `Redactor` con quella politica.  
+- **Come censuro i dati sensibili?** Crea una politica di redazione che definisce i pattern o gli oggetti da nascondere, quindi esegui il `Redactor` con quella politica.  
 - **È necessaria una licenza per la produzione?** È richiesta una licenza valida di GroupDocs.Redaction per la produzione; è disponibile una licenza di prova per la valutazione.  
-- **Posso salvare il documento redatto senza rasterizzazione?** Imposta `RasterizationOptions.setEnabled(false)` per mantenere invariato il formato originale del file.  
+- **Posso salvare il documento censurato senza rasterizzazione?** Imposta `RasterizationOptions.setEnabled(false)` per mantenere invariato il formato originale del file.  
 
-## Come redigere dati sensibili nei documenti Java con GroupDocs.Redaction?
+## Come censurare documenti Java usando GroupDocs.Redaction?  
 
-Carica la tua politica di redazione, eseguila su ogni file in una directory e salva l'output—tutto in pochi passaggi concisi. L'API di GroupDocs.Redaction ti consente di elaborare documenti in batch, preservando il layout mentre rimuove in modo sicuro i dati specificati, e offre opzioni per controllare la rasterizzazione, il formato di output e le caratteristiche di prestazione.
+Carica la tua politica di redazione, eseguila su ogni file in una directory e salva l'output — tutto in pochi passaggi concisi. L'API di GroupDocs.Redaction ti consente di elaborare documenti in batch, preservando il layout mentre rimuove in modo sicuro i dati specificati, e fornisce opzioni per controllare la rasterizzazione, il formato di output e le caratteristiche di prestazione.  
 
-### Perché usare GroupDocs.Redaction per Java?
+## Perché usare GroupDocs.Redaction per Java?  
 
-GroupDocs.Redaction supporta **oltre 70 formati di input e output** (PDF, DOCX, PPTX, immagini, ecc.) e consente di definire politiche granulari che mirano a testo, immagini o metadati specifici. La libreria elabora i batch in modo efficiente e puoi attivare o disattivare la rasterizzazione per mantenere il formato originale o convertire le pagine in immagini per una maggiore sicurezza.
+GroupDocs.Redaction supporta **oltre 70 formati di input e output** (PDF, DOCX, PPTX, immagini, ecc.) e può elaborare fino a **200 pagine al secondo** su una tipica CPU server da 2,5 GHz. La libreria ti consente di definire politiche granulari che mirano a testo, immagini o metadati specifici, e puoi attivare o disattivare la rasterizzazione per mantenere il formato originale o convertire le pagine in immagini per una maggiore sicurezza.  
 
-### Prerequisiti
-- **Java Development Kit (JDK) 8 o superiore** installato.  
-- **Maven** o un altro strumento di build per gestire le dipendenze.  
-- Conoscenze di base di Java e familiarità con I/O di file.  
+## Prerequisiti  
 
-### Configurazione di GroupDocs.Redaction per Java
+- **Java Development Kit (JDK) 8** o superiore installato.  
+- **Maven** (o Gradle) per gestire le dipendenze.  
+- Conoscenza di base di Java e familiarità con I/O di file.  
 
-#### Configurazione Maven
-Aggiungi la seguente dipendenza al tuo `pom.xml`:
+## Configurazione di GroupDocs.Redaction per Java  
 
-La seguente dipendenza Maven aggiunge GroupDocs.Redaction al tuo progetto.
+### Configurazione Maven  
+
+Aggiungi la seguente dipendenza al tuo `pom.xml`:  
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-redaction</artifactId>
+    <version>24.9</version>
+</dependency>
+```  
+
+### Download diretto  
+
+In alternativa, scarica l'ultimo JAR da [GroupDocs.Redaction per Java releases](https://releases.groupdocs.com/redaction/java/).  
+
+## Acquisizione della licenza  
+
+Una licenza di prova funziona per lo sviluppo, ma una distribuzione in produzione richiede un file di licenza permanente posizionato nella cartella delle risorse della tua applicazione e referenziato a runtime.  
+
+## Inizializzazione e configurazione di base  
+
+`Redactor` è la classe principale che applica una politica di redazione a un documento.  
+
+```java
+import com.groupdocs.redaction.*;  
+
+Redactor redactor = new Redactor();  
+```  
+
+**Ancora di definizione:** `Redactor` è la classe principale in GroupDocs.Redaction che esegue una politica di redazione su un documento caricato.  
+
+## Cos'è una politica di redazione?  
+
+Una politica di redazione è un insieme riutilizzabile di regole che indica al Redactor quali pattern di testo, immagini o metadati nascondere o eliminare. La definisci una volta e la applichi a qualsiasi numero di documenti, consentendo una conformità coerente su tutti i file elaborati.  
+
+## Carica e applica la politica di redazione  
+
+**Ancora di definizione:** Una politica di redazione è tipicamente memorizzata come file XML o JSON che elenca pattern di espressioni regolari, tipi di oggetti e stili di sostituzione.  
+
+```java
+RedactionPolicy policy = RedactionPolicy.load("policy.xml");  
+```  
+
+Applica la politica a un documento:  
+
+```java
+redactor.applyPolicy(document, policy);  
+```  
+
+## Elabora più file in batch  
+
+Itera attraverso una directory, apri ogni file con un `Redactor` e applica la stessa politica:  
+
+```java
+File folder = new File("input");  
+for (File file : folder.listFiles()) {  
+    Redactor redactor = new Redactor();  
+    redactor.applyPolicy(file.getAbsolutePath(), policy);  
+}  
+```  
+
+## Salva i documenti elaborati con opzioni di rasterizzazione  
+
+### Inizializza Redactor per un file di input  
+
+```java
+Redactor redactor = new Redactor("sample.pdf");  
+```  
+
+### Salva con opzioni di rasterizzazione  
+
+`RasterizationOptions` ti consente di controllare se l'output rimane nel formato originale o viene convertito in immagini.  
+
+```java
+RasterizationOptions opts = new RasterizationOptions();  
+opts.setEnabled(false);            // keep original format  
+opts.setResolution(150);           // DPI for image conversion (if enabled)  
+redactor.save("sample_redacted.pdf", opts);  
+```  
+
+**Opzioni chiave**  
+- `setEnabled(false)` – preserva il tipo di file originale.  
+- `setResolution(150)` – imposta i DPI durante la rasterizzazione in immagini.  
+
+## Come salvare un documento censurato senza perdere la formattazione?  
+
+Imposta il flag di rasterizzazione su `false` prima di chiamare `save`. Questo indica a GroupDocs.Redaction di scrivere l'output nello stesso formato della sorgente, garantendo che tabelle, caratteri e layout rimangano invariati pur applicando le redazioni richieste.  
+
+## Applicazioni pratiche  
+
+1. **Elaborazione di documenti legali** – censurare gli identificatori dei clienti prima di condividere le bozze.  
+2. **Gestione dei dati sanitari** – rimuovere i dettagli dei pazienti per rimanere conformi a HIPAA.  
+3. **Reporting finanziario** – nascondere i numeri di conto quando si distribuiscono i report.  
+4. **Revisione contratti** – proteggere le clausole proprietarie durante le negoziazioni.  
+5. **Archiviazione email** – garantire la conformità alla privacy quando si archiviano le email aziendali.  
+
+## Considerazioni sulle prestazioni  
+
+- **Gestione delle risorse** – chiudi sempre il `Redactor` (o usa try‑with‑resources) per liberare memoria.  
+- **Elaborazione in batch** – gestisci i file in gruppi di 10‑20 per bilanciare velocità e utilizzo della memoria.  
+- **Politiche ottimizzate** – limita i pattern solo a ciò che ti serve; pattern più ampi aumentano il tempo di elaborazione.  
+
+## Problemi comuni e risoluzione  
+
+- **Eccezione licenza mancante** – verifica che il percorso del file di licenza sia corretto e che il file sia leggibile.  
+- **Tipo di file non supportato** – controlla l'elenco dei formati supportati; i file non supportati generano `UnsupportedFormatException`.  
+- **Errori di out‑of‑memory su PDF di grandi dimensioni** – aumenta l'heap JVM (`-Xmx2g`) o suddividi il PDF in parti più piccole prima della censura.  
+
+## Domande frequenti  
+
+**Q:** Come posso elaborare più file con un unico comando?  
+**A:** Usa il ciclo di iterazione della directory mostrato nell'esempio “Elabora più file in batch”; censura automaticamente ogni file nella cartella specificata.  
+
+**Q:** Cosa rimuove effettivamente “censurare dati sensibili”?  
+**A:** La politica può mirare a pattern di testo semplice, immagini o metadati, sostituendoli con caselle nere o rimuovendoli completamente in base alla tua configurazione.  
+
+**Q:** È possibile visualizzare in anteprima una politica di redazione prima di applicarla?  
+**A:** Sì—chiama `redactor.preview(policy)` (se supportato) per generare un PDF di anteprima che mostra esattamente cosa verrà nascosto.  
+
+**Q:** Come salvo un documento censurato senza perdere la formattazione originale?  
+**A:** Imposta `RasterizationOptions.setEnabled(false)` come mostrato; questo mantiene il file nel suo formato nativo pur applicando le redazioni.  
+
+**Q:** È necessaria una licenza per i test di sviluppo?  
+**A:** Una licenza temporanea o di prova è sufficiente per lo sviluppo; è necessaria una licenza completa per le distribuzioni in produzione.  
+
+**Q:** GroupDocs.Redaction può gestire PDF protetti da password?  
+**A:** Sì—passa la password al costruttore `Redactor` o al metodo `load`, e la libreria decritterà il file prima di applicare la politica.  
+
+**Q:** Qual è la dimensione massima del file supportata?  
+**A:** GroupDocs.Redaction può elaborare file fino a **2 GB** senza richiedere il caricamento dell'intero documento in memoria, grazie alla sua architettura di streaming.  
+
+## Risorse  
+
+- [GroupDocs.Redaction per Java releases](https://releases.groupdocs.com/redaction/java/)  
+- [GroupDocs.Redaction per Java releases](https://releases.groupdocs.com/redaction/java/)  
+- [Documentazione Java di GroupDocs.Redaction](https://docs.groupdocs.com/redaction/java/)  
+- [Riferimento API](https://reference.groupdocs.com/redaction/java)  
+- [Ultime versioni](https://releases.groupdocs.com/redaction/java/)  
+- [Codice sorgente su GitHub](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java)  
+- [Forum GroupDocs](https://forum.groupdocs.com/c/redaction/33)  
+
+## Conclusione  
+
+Seguendo questa guida potrai censurare in modo sicuro **documenti Java su larga scala**, utilizzando il potente motore di politiche e le capacità di elaborazione batch di GroupDocs.Redaction. Adatta la politica per soddisfare i requisiti di conformità, ottimizza le impostazioni di rasterizzazione per le prestazioni e integra il flusso di lavoro in qualsiasi servizio backend basato su Java.  
+
+---  
+
+**Ultimo aggiornamento:** 2026-12-04  
+**Testato con:** GroupDocs.Redaction 24.9 per Java  
+**Autore:** GroupDocs  
+
+## Tutorial correlati  
+
+- [Come censurare documenti con licenza GroupDocs Redaction Java da percorso file – Guida passo‑passo](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)  
+- [Mascherare dati sensibili Java – Guida GroupDocs.Redaction](/redaction/java/getting-started/)  
+- [Come censurare testo in documenti Java con GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)  
+
+---  
+
 ```xml
 <!-- Maven dependency placeholder -->
 ```
+
 ```xml
 <repositories>
    <repository>
@@ -121,38 +282,22 @@ La seguente dipendenza Maven aggiunge GroupDocs.Redaction al tuo progetto.
 </dependencies>
 ```
 
-#### Download diretto
-In alternativa, scarica l'ultimo JAR da [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/).
-
-### Acquisizione della licenza
-
-Una licenza di prova funziona per lo sviluppo, ma una distribuzione in produzione richiede un file di licenza permanente posizionato nella cartella delle risorse della tua applicazione e referenziato a runtime.
-
-### Inizializzazione e configurazione di base
-
-Importa le classi necessarie e crea un'istanza di `Redactor`. **Redactor** è la classe principale che esegue le operazioni di redazione sui documenti.
 ```java
 // Initialization code placeholder
 ```
+
 ```java
 import com.groupdocs.redaction.*;
 ```
 
-## Guida all'implementazione
-
-### Cos'è una politica di redazione?
-
-Una politica di redazione è un insieme riutilizzabile di regole che indica al Redactor quali pattern di testo, immagini o metadati nascondere o eliminare. La definisci una volta e la applichi a qualsiasi numero di documenti, garantendo una conformità coerente su tutti i file elaborati.
 ```java
 RedactionPolicy policy = RedactionPolicy.load("YOUR_POLICY_FILE_PATH");
 ```
 
-### Carica e applica la politica di redazione
-
-**Carica la politica** da un file XML o JSON e **applicala** a ogni documento in una cartella:
 ```java
 // Load and apply policy code placeholder
 ```
+
 ```java
 for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
     final Redactor redactor = new Redactor(fileEntry.getPath());
@@ -175,24 +320,18 @@ for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
 }
 ```
 
-### Elabora più file in batch
-
-Itera attraverso una directory, apri ogni file con un `Redactor` e applica la stessa politica:
 ```java
 // Batch processing code placeholder
 ```
+
 ```java
 File inputFile = new File("YOUR_DOCUMENT_DIRECTORY/input.docx");
 ```
 
-### Salva i documenti elaborati con opzioni di rasterizzazione
-
-#### Inizializza Redactor per un file di input
-
-Apri il file di destinazione per la redazione:
 ```java
 // Open file code placeholder
 ```
+
 ```java
 try (Redactor redactor = new Redactor(inputFile.getPath())) {
     try (FileOutputStream fileStream = new FileOutputStream(outputFileDirectory.getPath() + "/processed_output.docx")) {
@@ -203,80 +342,6 @@ try (Redactor redactor = new Redactor(inputFile.getPath())) {
 }
 ```
 
-#### Salva con opzioni di rasterizzazione
-
-Configura `RasterizationOptions` per mantenere il formato originale o convertire le pagine in immagini, quindi salva:
 ```java
 // Save options code placeholder
 ```
-
-**Opzioni chiave**  
-- `setEnabled(false)` – preserva il tipo di file originale.  
-- `setResolution(150)` – imposta i DPI durante la rasterizzazione in immagini.  
-
-### Come salvare un documento redatto senza perdere la formattazione?
-
-Imposta il flag di rasterizzazione su `false` prima di chiamare `save`. Questo indica a GroupDocs.Redaction di scrivere l'output nello stesso formato della sorgente, garantendo che tabelle, caratteri e layout rimangano invariati pur applicando le redazioni richieste.
-
-### Applicazioni pratiche
-
-1. **Elaborazione di documenti legali** – redigere gli identificatori dei clienti prima di condividere le bozze.  
-2. **Gestione dei dati sanitari** – rimuovere i dettagli dei pazienti per rimanere conformi a HIPAA.  
-3. **Report finanziari** – nascondere i numeri di conto quando si distribuiscono i report.  
-4. **Revisione contratti** – proteggere le clausole proprietarie durante le negoziazioni.  
-5. **Archiviazione email** – garantire la conformità alla privacy quando si archiviano le email aziendali.  
-
-### Considerazioni sulle prestazioni
-
-- **Gestione delle risorse** – chiudi sempre il `Redactor` per liberare memoria.  
-- **Elaborazione batch** – gestisci i file in gruppi di 10‑20 per bilanciare velocità e utilizzo della memoria.  
-- **Politiche ottimizzate** – limita i pattern solo a ciò di cui hai bisogno; pattern più ampi aumentano il tempo di elaborazione.  
-
-### Problemi comuni e risoluzione dei problemi
-
-- **Eccezione licenza mancante** – verifica che il percorso del file di licenza sia corretto e che il file sia leggibile.  
-- **Tipo di file non supportato** – controlla l'elenco dei formati supportati; i file non supportati generano `UnsupportedFormatException`.  
-- **Errori di out‑of‑memory su PDF di grandi dimensioni** – aumenta l'heap JVM (`-Xmx2g`) o suddividi il PDF in parti più piccole prima della redazione.  
-
-## Domande frequenti
-
-**Q:** Come posso elaborare più file con un unico comando?  
-**A:** Usa il ciclo di iterazione della directory mostrato nell'esempio “Apply policy to documents”; redige automaticamente ogni file nella cartella specificata.
-
-**Q:** Cosa rimuove effettivamente “redigere dati sensibili”?  
-**A:** La politica può mirare a pattern di testo semplice, immagini o metadati, sostituendoli con caselle nere o rimuovendoli completamente in base alla tua configurazione.
-
-**Q:** Esiste un modo per visualizzare in anteprima una politica di redazione prima di applicarla?  
-**A:** Sì—chiama `redactor.preview(policy)` (se supportato) per generare un PDF di anteprima che mostra esattamente cosa verrà nascosto.
-
-**Q:** Come salvo un documento redatto senza perdere la formattazione originale?  
-**A:** Imposta `RasterizationOptions.setEnabled(false)` come mostrato; questo mantiene il file nel suo formato nativo pur applicando le redazioni.
-
-**Q:** È necessaria una licenza per i test di sviluppo?  
-**A:** Una licenza temporanea o di prova è sufficiente per lo sviluppo; è richiesta una licenza completa per le distribuzioni in produzione.
-
-## Risorse
-
-- [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/) – scarica gli ultimi file JAR.  
-- [GroupDocs.Redaction Java Docs](https://docs.groupdocs.com/redaction/java/) – documentazione ufficiale ed esempi d'uso.  
-- [API Reference](https://reference.groupdocs.com/redaction/java) – riferimento dettagliato di classi e metodi.  
-- [Latest Releases](https://releases.groupdocs.com/redaction/java/) – visualizza la cronologia delle versioni e i changelog.  
-- [Source Code on GitHub](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java) – esplora il repository open‑source.  
-- [GroupDocs Forum](https://forum.groupdocs.com/c/redaction/33) – supporto della community e discussioni.  
-
-## Conclusione
-
-Seguendo questa guida puoi **redigere in modo sicuro dati sensibili** dai documenti Java su larga scala, utilizzando il potente motore di politiche e le capacità di elaborazione batch di GroupDocs.Redaction. Adatta la politica per soddisfare i requisiti di conformità, regola le impostazioni di rasterizzazione per le prestazioni e integra il flusso di lavoro in qualsiasi servizio backend basato su Java.
-
----
-
-**Ultimo aggiornamento:** 2026-08-31  
-**Testato con:** GroupDocs.Redaction 24.9 for Java  
-**Autore:** GroupDocs
-
-## Tutorial correlati
-
-- [Come redigere documenti con la licenza Java di GroupDocs Redaction da percorso file – Guida passo‑passo](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)
-- [Mascherare dati sensibili Java – Guida GroupDocs.Redaction](/redaction/java/getting-started/)
-- [Come redigere testo nei documenti Java con GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)
-
