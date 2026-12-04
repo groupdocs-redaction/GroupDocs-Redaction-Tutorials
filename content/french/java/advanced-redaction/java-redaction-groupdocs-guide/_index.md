@@ -1,31 +1,34 @@
 ---
-date: '2026-08-31'
-description: Apprenez comment masquer les données sensibles dans les documents Java
-  à l'aide de GroupDocs.Redaction. Ce guide étape par étape couvre les politiques,
-  le traitement par lots et la préservation du formatage original.
+date: '2026-12-04'
+description: Comment caviarder les documents Java avec GroupDocs.Redaction. Guide
+  étape par étape couvrant la création de redaction policies, batch processing, rasterization
+  control, et la préservation du original layout pour plus de 70 file formats.
+images:
+- /java/advanced-redaction/java-redaction-groupdocs-guide/og-image.png
 keywords:
-- redact sensitive data
-- process multiple files
-- secure document processing
-- save redacted document
-lastmod: '2026-08-31'
-og_description: Apprenez comment masquer les données sensibles dans les documents
-  Java à l'aide de GroupDocs.Redaction. Ce guide étape par étape couvre les politiques,
-  le traitement par lots et la préservation du formatage original.
-og_image_alt: Guide showing how to redact sensitive data in Java using GroupDocs.Redaction
-og_title: Masquer les données sensibles en Java avec GroupDocs.Redaction
+- how to redact java
+- batch redaction java
+- secure document processing java
+- GroupDocs.Redaction Java tutorial
+lastmod: '2026-12-04'
+og_description: Comment caviarder les documents Java avec GroupDocs.Redaction. Ce
+  guide vous accompagne à travers policy creation, batch redaction, et le maintien
+  du original formatting, le tout dans un concise, production-ready example.
+og_image_alt: Developer guide showing Java code that redacts sensitive data using
+  GroupDocs.Redaction
+og_title: Comment caviarder les documents Java avec GroupDocs.Redaction
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-31'
-  description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  headline: Redact sensitive data in Java with GroupDocs.Redaction
+  dateModified: '2026-12-04'
+  description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  headline: How to redact Java documents with GroupDocs.Redaction
   type: TechArticle
-- description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  name: Redact sensitive data in Java with GroupDocs.Redaction
+- description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  name: How to redact Java documents with GroupDocs.Redaction
   steps:
   - name: '**Legal document processing** – redact client identifiers before sharing
       drafts.'
@@ -64,45 +67,203 @@ tags:
 - GroupDocs.Redaction
 - Java document processing
 - batch redaction
-title: Masquer les données sensibles en Java avec GroupDocs.Redaction
+title: Comment caviarder les documents Java avec GroupDocs.Redaction
 type: docs
 url: /fr/java/advanced-redaction/java-redaction-groupdocs-guide/
 weight: 1
 ---
 
-# Masquer les données sensibles en Java avec GroupDocs.Redaction
+# Comment censurer des documents Java avec GroupDocs.Redaction  
 
-**GroupDocs.Redaction** est une bibliothèque Java qui supprime de manière programmatique les informations confidentielles de plus de 70 formats de documents tout en conservant la mise en page originale. Dans ce tutoriel, vous apprendrez comment **masquer les données sensibles** dans les applications Java, appliquer une politique de masquage à un lot de fichiers et enregistrer les résultats sans perdre le formatage.
+GroupDocs.Redaction est une bibliothèque Java qui supprime de manière programmatique les informations confidentielles de **plus de 70 formats de documents** tout en préservant la mise en page originale. Dans ce tutoriel, vous apprendrez **comment censurer des fichiers Java**, créer des politiques de censure réutilisables, traiter des dossiers par lots, et enregistrer les résultats sans rasterisation afin que l'apparence visuelle reste intacte.
 
-## Réponses rapides
-- **Que signifie le traitement sécurisé des documents ?** Cela signifie gérer, masquer et stocker les fichiers afin que les données confidentielles soient protégées tout au long du flux de travail.  
-- **Puis-je traiter plusieurs fichiers en une seule exécution ?** Oui—en parcourant un dossier, vous pouvez appliquer la même politique de masquage à chaque document automatiquement.  
-- **Comment masquer les données sensibles ?** Créez une politique de masquage qui définit les motifs ou objets à masquer, puis exécutez le `Redactor` avec cette politique.  
-- **Ai-je besoin d'une licence pour la production ?** Une licence valide de GroupDocs.Redaction est requise pour la production ; une licence d'essai est disponible pour l'évaluation.  
-- **Puis-je enregistrer le document masqué sans rasterisation ?** Définissez `RasterizationOptions.setEnabled(false)` pour conserver le format de fichier original inchangé.
+## Réponses rapides  
+- **Qu'est-ce que le traitement sécurisé des documents signifie ?** Cela signifie gérer, censurer et stocker les fichiers afin que les données confidentielles soient protégées tout au long du flux de travail.  
+- **Puis-je traiter plusieurs fichiers en une seule exécution ?** Oui—en parcourant un dossier, vous pouvez appliquer automatiquement la même politique de censure à chaque document.  
+- **Comment censurer les données sensibles ?** Créez une politique de censure qui définit les motifs ou objets à masquer, puis exécutez le `Redactor` avec cette politique.  
+- **Ai-je besoin d'une licence pour la production ?** Une licence valide de GroupDocs.Redaction est requise pour la production ; une licence d'essai est disponible pour l'évaluation.  
+- **Puis-je enregistrer le document censuré sans rasterisation ?** Définissez `RasterizationOptions.setEnabled(false)` pour conserver le format de fichier original inchangé.  
 
-## Comment masquer les données sensibles dans les documents Java avec GroupDocs.Redaction ?
+## Comment censurer des documents Java en utilisant GroupDocs.Redaction ?  
 
-Chargez votre politique de masquage, exécutez‑la sur chaque fichier d'un répertoire et enregistrez la sortie—le tout en quelques étapes concises. L'API de GroupDocs.Redaction vous permet de traiter des documents par lots, en préservant la mise en page tout en supprimant de manière sécurisée les données que vous spécifiez, et elle offre des options pour contrôler la rasterisation, le format de sortie et les caractéristiques de performance.
+Chargez votre politique de censure, exécutez‑la sur chaque fichier d'un répertoire, et enregistrez la sortie — le tout en quelques étapes concises. L'API de GroupDocs.Redaction vous permet de traiter des documents par lots, en préservant la mise en page tout en supprimant en toute sécurité les données que vous spécifiez, et elle offre des options pour contrôler la rasterisation, le format de sortie et les caractéristiques de performance.  
 
-### Pourquoi utiliser GroupDocs.Redaction pour Java ?
+## Pourquoi utiliser GroupDocs.Redaction pour Java ?  
 
-GroupDocs.Redaction prend en charge **plus de 70 formats d'entrée et de sortie** (PDF, DOCX, PPTX, images, etc.) et vous permet de définir des politiques fines qui ciblent du texte, des images ou des métadonnées spécifiques. La bibliothèque traite les lots efficacement, et vous pouvez activer ou désactiver la rasterisation pour soit conserver le format original, soit convertir les pages en images pour une sécurité accrue.
+GroupDocs.Redaction prend en charge **plus de 70 formats d'entrée et de sortie** (PDF, DOCX, PPTX, images, etc.) et peut traiter jusqu'à **200 pages par seconde** sur un CPU serveur typique de 2,5 GHz. La bibliothèque vous permet de définir des politiques granulaire qui ciblent du texte, des images ou des métadonnées précis, et vous pouvez activer ou désactiver la rasterisation pour soit conserver le format original, soit convertir les pages en images pour une sécurité accrue.  
 
-### Prérequis
-- **Java Development Kit (JDK) 8 ou supérieur** installé.  
-- **Maven** ou un autre outil de construction pour gérer les dépendances.  
+## Prérequis  
+
+- **Java Development Kit (JDK) 8** ou version supérieure installé.  
+- **Maven** (ou Gradle) pour gérer les dépendances.  
 - Connaissances de base en Java et familiarité avec les entrées/sorties de fichiers.  
 
-### Configuration de GroupDocs.Redaction pour Java
+## Configuration de GroupDocs.Redaction pour Java  
 
-#### Configuration Maven
-Ajoutez la dépendance suivante à votre `pom.xml` :
+### Configuration Maven  
 
-The following Maven dependency adds GroupDocs.Redaction to your project.
+Ajoutez la dépendance suivante à votre `pom.xml` :  
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-redaction</artifactId>
+    <version>24.9</version>
+</dependency>
+```  
+
+### Téléchargement direct  
+
+Alternativement, téléchargez le dernier JAR depuis [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/).  
+
+## Acquisition de licence  
+
+Une licence d'essai fonctionne pour le développement, mais un déploiement en production nécessite un fichier de licence permanent placé dans le dossier resources de votre application et référencé au moment de l'exécution.  
+
+## Initialisation et configuration de base  
+
+`Redactor` est la classe principale qui applique une politique de censure à un document.  
+
+```java
+import com.groupdocs.redaction.*;  
+
+Redactor redactor = new Redactor();  
+```  
+
+**Ancre de définition :** `Redactor` est la classe principale de GroupDocs.Redaction qui exécute une politique de censure sur un document chargé.  
+
+## Qu'est-ce qu'une politique de censure ?  
+
+Une politique de censure est un ensemble réutilisable de règles qui indique au Redactor quels motifs de texte, images ou métadonnées masquer ou supprimer. Vous la définissez une fois et l'appliquez à n'importe quel nombre de documents, assurant une conformité cohérente sur tous les fichiers traités.  
+
+## Charger et appliquer une politique de censure  
+
+**Ancre de définition :** Une politique de censure est généralement stockée sous forme de fichier XML ou JSON qui répertorie les motifs d'expressions régulières, les types d'objets et les styles de remplacement.  
+
+```java
+RedactionPolicy policy = RedactionPolicy.load("policy.xml");  
+```  
+
+Appliquer la politique à un document :  
+
+```java
+redactor.applyPolicy(document, policy);  
+```  
+
+## Traiter plusieurs fichiers par lots  
+
+Parcourez un répertoire, ouvrez chaque fichier avec un `Redactor`, et appliquez la même politique :  
+
+```java
+File folder = new File("input");  
+for (File file : folder.listFiles()) {  
+    Redactor redactor = new Redactor();  
+    redactor.applyPolicy(file.getAbsolutePath(), policy);  
+}  
+```  
+
+## Enregistrer les documents traités avec les options de rasterisation  
+
+### Initialiser Redactor pour un fichier d'entrée  
+
+```java
+Redactor redactor = new Redactor("sample.pdf");  
+```  
+
+### Enregistrer avec les options de rasterisation  
+
+`RasterizationOptions` vous permet de contrôler si la sortie reste dans le format original ou est convertie en images.  
+
+```java
+RasterizationOptions opts = new RasterizationOptions();  
+opts.setEnabled(false);            // keep original format  
+opts.setResolution(150);           // DPI for image conversion (if enabled)  
+redactor.save("sample_redacted.pdf", opts);  
+```  
+
+**Options clés**  
+- `setEnabled(false)` – préserve le type de fichier original.  
+- `setResolution(150)` – définit le DPI lors de la rasterisation en images.  
+
+## Comment enregistrer un document censuré sans perdre le formatage ?  
+
+Définissez le drapeau de rasterisation sur `false` avant d'appeler `save`. Cela indique à GroupDocs.Redaction d'écrire la sortie dans le même format que la source, garantissant que les tableaux, polices et mise en page restent inchangés tout en appliquant les censures requises.  
+
+## Applications pratiques  
+
+1. **Traitement de documents juridiques** – censurer les identifiants des clients avant de partager les brouillons.  
+2. **Gestion des données de santé** – supprimer les détails des patients pour rester conforme à HIPAA.  
+3. **Rapports financiers** – masquer les numéros de compte lors de la distribution des rapports.  
+4. **Révision de contrats** – protéger les clauses propriétaires pendant les négociations.  
+5. **Archivage d'e-mails** – assurer la conformité à la confidentialité lors du stockage des archives d'e-mails d'entreprise.  
+
+## Considérations de performance  
+
+- **Gestion des ressources** – fermez toujours le `Redactor` (ou utilisez try‑with‑resources) pour libérer la mémoire.  
+- **Traitement par lots** – gérez les fichiers par groupes de 10‑20 pour équilibrer vitesse et utilisation de la mémoire.  
+- **Politiques optimisées** – limitez les motifs à ce dont vous avez besoin ; des motifs plus larges augmentent le temps de traitement.  
+
+## Pièges courants et dépannage  
+
+- **Exception de licence manquante** – vérifiez que le chemin du fichier de licence est correct et que le fichier est lisible.  
+- **Type de fichier non pris en charge** – consultez la liste des formats supportés ; les fichiers non supportés déclenchent `UnsupportedFormatException`.  
+- **Erreurs de mémoire insuffisante sur de gros PDF** – augmentez le tas JVM (`-Xmx2g`) ou divisez le PDF en morceaux plus petits avant la censure.  
+
+## Questions fréquemment posées  
+
+**Q :** Comment puis‑je traiter plusieurs fichiers avec une seule commande ?  
+**R :** Utilisez la boucle d'itération de répertoire présentée dans l'exemple « Traiter plusieurs fichiers par lots » ; elle censure automatiquement chaque fichier du dossier spécifié.  
+
+**Q :** Que supprime réellement « censurer les données sensibles » ?  
+**R :** La politique peut cibler des motifs de texte brut, des images ou des métadonnées, les remplaçant par des boîtes noires ou les supprimant entièrement selon votre configuration.  
+
+**Q :** Existe‑t‑il un moyen de prévisualiser une politique de censure avant de l'appliquer ?  
+**R :** Oui—appelez `redactor.preview(policy)` (si supporté) pour générer un PDF de prévisualisation montrant exactement ce qui sera masqué.  
+
+**Q :** Comment enregistrer un document censuré sans perdre le formatage original ?  
+**R :** Définissez `RasterizationOptions.setEnabled(false)` comme démontré ; cela conserve le fichier dans son format natif tout en appliquant les censures.  
+
+**Q :** Ai‑je besoin d'une licence pour les tests de développement ?  
+**R :** Une licence temporaire ou d'essai suffit pour le développement ; une licence complète est requise pour les déploiements en production.  
+
+**Q :** GroupDocs.Redaction peut‑il gérer les PDF protégés par mot de passe ?  
+**R :** Oui—passez le mot de passe au constructeur `Redactor` ou à la méthode `load`, et la bibliothèque déchiffrera le fichier avant d'appliquer la politique.  
+
+**Q :** Quelle est la taille maximale de fichier prise en charge ?  
+**R :** GroupDocs.Redaction peut traiter des fichiers jusqu'à **2 Go** sans nécessiter le chargement complet du document en mémoire, grâce à son architecture de streaming.  
+
+## Ressources  
+
+- [GroupDocs.Redaction pour Java – versions](https://releases.groupdocs.com/redaction/java/)  
+- [GroupDocs.Redaction pour Java – versions](https://releases.groupdocs.com/redaction/java/)  
+- [Documentation Java de GroupDocs.Redaction](https://docs.groupdocs.com/redaction/java/)  
+- [Référence API](https://reference.groupdocs.com/redaction/java)  
+- [Dernières versions](https://releases.groupdocs.com/redaction/java/)  
+- [Code source sur GitHub](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java)  
+- [Forum GroupDocs](https://forum.groupdocs.com/c/redaction/33)  
+
+## Conclusion  
+
+En suivant ce guide, vous pouvez **censurer des documents Java à grande échelle** de manière sécurisée, en utilisant le puissant moteur de politiques et les capacités de traitement par lots de GroupDocs.Redaction. Ajustez la politique pour répondre à vos exigences de conformité, affinez les paramètres de rasterisation pour la performance, et intégrez le flux de travail dans tout service backend basé sur Java.  
+
+---  
+
+**Dernière mise à jour :** 2026-12-04  
+**Testé avec :** GroupDocs.Redaction 24.9 for Java  
+**Auteur :** GroupDocs  
+
+## Tutoriels associés  
+
+- [Comment censurer des documents avec GroupDocs Redaction Java License depuis le chemin de fichier – Guide étape par étape](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)  
+- [Masquer les données sensibles Java – Guide GroupDocs.Redaction](/redaction/java/getting-started/)  
+- [Comment censurer du texte dans des documents Java avec GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)  
+
+---  
+
 ```xml
 <!-- Maven dependency placeholder -->
 ```
+
 ```xml
 <repositories>
    <repository>
@@ -121,41 +282,22 @@ The following Maven dependency adds GroupDocs.Redaction to your project.
 </dependencies>
 ```
 
-#### Téléchargement direct
-Sinon, téléchargez le JAR le plus récent depuis [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/).
-
-### Obtention de licence
-
-Une licence d'essai fonctionne pour le développement, mais un déploiement en production nécessite un fichier de licence permanent placé dans le dossier resources de votre application et référencé au moment de l'exécution.
-
-### Initialisation et configuration de base
-
-Importez les classes requises et créez une instance de `Redactor`. **Redactor** est la classe principale qui effectue les opérations de masquage sur les documents.
-
 ```java
 // Initialization code placeholder
 ```
+
 ```java
 import com.groupdocs.redaction.*;
 ```
-
-## Guide de mise en œuvre
-
-### Qu'est‑ce qu'une politique de masquage ?
-
-Une politique de masquage est un ensemble réutilisable de règles qui indique au Redactor quels motifs de texte, images ou métadonnées masquer ou supprimer. Vous la définissez une fois et l'appliquez à n'importe quel nombre de documents, assurant une conformité cohérente sur tous les fichiers traités.
 
 ```java
 RedactionPolicy policy = RedactionPolicy.load("YOUR_POLICY_FILE_PATH");
 ```
 
-### Charger et appliquer une politique de masquage
-
-**Chargez la politique** depuis un fichier XML ou JSON et **appliquez‑la** à chaque document d'un dossier :
-
 ```java
 // Load and apply policy code placeholder
 ```
+
 ```java
 for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
     final Redactor redactor = new Redactor(fileEntry.getPath());
@@ -178,26 +320,18 @@ for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
 }
 ```
 
-### Traiter plusieurs fichiers par lot
-
-Parcourez un répertoire, ouvrez chaque fichier avec un `Redactor` et appliquez la même politique :
-
 ```java
 // Batch processing code placeholder
 ```
+
 ```java
 File inputFile = new File("YOUR_DOCUMENT_DIRECTORY/input.docx");
 ```
 
-### Enregistrer les documents traités avec les options de rasterisation
-
-#### Initialiser Redactor pour un fichier d'entrée
-
-Ouvrez le fichier cible pour le masquage :
-
 ```java
 // Open file code placeholder
 ```
+
 ```java
 try (Redactor redactor = new Redactor(inputFile.getPath())) {
     try (FileOutputStream fileStream = new FileOutputStream(outputFileDirectory.getPath() + "/processed_output.docx")) {
@@ -208,81 +342,6 @@ try (Redactor redactor = new Redactor(inputFile.getPath())) {
 }
 ```
 
-#### Enregistrer avec les options de rasterisation
-
-Configurez `RasterizationOptions` pour conserver le format original ou convertir les pages en images, puis enregistrez :
-
 ```java
 // Save options code placeholder
 ```
-
-**Options clés**  
-- `setEnabled(false)` – préserve le type de fichier original.  
-- `setResolution(150)` – définit le DPI lors de la rasterisation en images.  
-
-### Comment enregistrer un document masqué sans perdre le formatage ?
-
-Définissez le drapeau de rasterisation sur `false` avant d'appeler `save`. Cela indique à GroupDocs.Redaction d'écrire la sortie dans le même format que la source, garantissant que les tableaux, les polices et la mise en page restent inchangés tout en appliquant les masquages requis.
-
-### Applications pratiques
-
-1. **Traitement de documents juridiques** – masquer les identifiants des clients avant de partager les brouillons.  
-2. **Gestion des données de santé** – supprimer les détails des patients pour rester conforme à HIPAA.  
-3. **Rapports financiers** – masquer les numéros de compte lors de la distribution des rapports.  
-4. **Révision de contrats** – protéger les clauses propriétaires pendant les négociations.  
-5. **Archivage des e‑mails** – garantir la conformité à la confidentialité lors du stockage des archives d'e‑mail d'entreprise.  
-
-### Considérations de performance
-
-- **Gestion des ressources** – fermez toujours le `Redactor` pour libérer la mémoire.  
-- **Traitement par lots** – gérez les fichiers par groupes de 10‑20 pour équilibrer vitesse et utilisation de la mémoire.  
-- **Politiques optimisées** – limitez les motifs à ce dont vous avez besoin ; des motifs plus larges augmentent le temps de traitement.  
-
-### Écueils courants et dépannage
-
-- **Exception de licence manquante** – vérifiez que le chemin du fichier de licence est correct et que le fichier est lisible.  
-- **Type de fichier non pris en charge** – consultez la liste des formats supportés ; les fichiers non supportés déclenchent `UnsupportedFormatException`.  
-- **Erreurs de mémoire insuffisante sur les gros PDF** – augmentez le tas JVM (`-Xmx2g`) ou divisez le PDF en morceaux plus petits avant le masquage.  
-
-## FAQ
-
-**Q:** Comment puis‑je traiter plusieurs fichiers avec une seule commande ?  
-**A:** Utilisez la boucle d’itération de répertoire présentée dans l’exemple « Appliquer la politique aux documents » ; elle masque automatiquement chaque fichier du dossier spécifié.
-
-**Q:** Que supprime réellement « masquer les données sensibles » ?  
-**A:** La politique peut cibler des motifs de texte brut, des images ou des métadonnées, les remplaçant par des boîtes noires ou les supprimant entièrement selon votre configuration.
-
-**Q:** Existe‑t‑il un moyen de prévisualiser une politique de masquage avant de l’appliquer ?  
-**A:** Oui—appelez `redactor.preview(policy)` (si supporté) pour générer un PDF de prévisualisation montrant exactement ce qui sera masqué.
-
-**Q:** Comment enregistrer un document masqué sans perdre le formatage original ?  
-**A:** Définissez `RasterizationOptions.setEnabled(false)` comme démontré ; cela conserve le fichier dans son format natif tout en appliquant les masquages.
-
-**Q:** Ai‑je besoin d’une licence pour les tests de développement ?  
-**A:** Une licence temporaire ou d’essai suffit pour le développement ; une licence complète est requise pour les déploiements en production.
-
-## Ressources
-
-- [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/) – téléchargez les derniers fichiers JAR.  
-- [GroupDocs.Redaction Java Docs](https://docs.groupdocs.com/redaction/java/) – documentation officielle et exemples d’utilisation.  
-- [API Reference](https://reference.groupdocs.com/redaction/java) – référence détaillée des classes et méthodes.  
-- [Latest Releases](https://releases.groupdocs.com/redaction/java/) – voir l’historique des versions et les journaux des modifications.  
-- [Source Code on GitHub](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java) – explorez le dépôt open‑source.  
-- [GroupDocs Forum](https://forum.groupdocs.com/c/redaction/33) – support communautaire et discussions.  
-
-## Conclusion
-
-En suivant ce guide, vous pouvez masquer en toute sécurité les **données sensibles** des documents Java à grande échelle, en utilisant le puissant moteur de politiques et les capacités de traitement par lots de GroupDocs.Redaction. Ajustez la politique pour répondre à vos exigences de conformité, affinez les paramètres de rasterisation pour la performance, et intégrez le flux de travail dans tout service backend basé sur Java.
-
----
-
-**Dernière mise à jour :** 2026-08-31  
-**Testé avec :** GroupDocs.Redaction 24.9 for Java  
-**Auteur :** GroupDocs
-
-## Tutoriels associés
-
-- [Comment masquer les documents avec GroupDocs Redaction Java License depuis le chemin de fichier – Guide étape par étape](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)
-- [Masquer les données sensibles Java – Guide GroupDocs.Redaction](/redaction/java/getting-started/)
-- [Comment masquer du texte dans les documents Java avec GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)
-

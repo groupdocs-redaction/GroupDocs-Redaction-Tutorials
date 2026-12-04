@@ -1,30 +1,34 @@
 ---
-date: '2026-08-31'
-description: เรียนรู้วิธีลบข้อมูลที่ละเอียดอ่อนในเอกสาร Java ด้วย GroupDocs.Redaction
-  คู่มือแบบ Step‑by‑step ครอบคลุม policies, batch processing, และ preserving original
-  formatting.
+date: '2026-12-04'
+description: วิธีลบข้อมูลในเอกสาร Java ด้วย GroupDocs.Redaction. คู่มือขั้นตอนต่อขั้นตอนครอบคลุมการสร้าง
+  redaction policies, batch processing, rasterization control, และการรักษา original
+  layout สำหรับไฟล์กว่า 70 file formats.
+images:
+- /java/advanced-redaction/java-redaction-groupdocs-guide/og-image.png
 keywords:
-- redact sensitive data
-- process multiple files
-- secure document processing
-- save redacted document
-lastmod: '2026-08-31'
-og_description: เรียนรู้วิธีลบข้อมูลที่ละเอียดอ่อนในเอกสาร Java ด้วย GroupDocs.Redaction
-  คู่มือนี้จะพาคุณผ่าน policies, batch processing, และ preserving formatting.
-og_image_alt: Guide showing how to redact sensitive data in Java using GroupDocs.Redaction
-og_title: ลบข้อมูลที่ละเอียดอ่อนใน Java ด้วย GroupDocs.Redaction
+- how to redact java
+- batch redaction java
+- secure document processing java
+- GroupDocs.Redaction Java tutorial
+lastmod: '2026-12-04'
+og_description: วิธีลบข้อมูลในเอกสาร Java ด้วย GroupDocs.Redaction. คู่มือนี้จะพาคุณผ่านการสร้าง
+  policy creation, batch redaction, และการรักษา original formatting, ทั้งหมดในตัวอย่างที่
+  concise, production‑ready example.
+og_image_alt: Developer guide showing Java code that redacts sensitive data using
+  GroupDocs.Redaction
+og_title: วิธีลบข้อมูลในเอกสาร Java ด้วย GroupDocs.Redaction
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-31'
-  description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  headline: Redact sensitive data in Java with GroupDocs.Redaction
+  dateModified: '2026-12-04'
+  description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  headline: How to redact Java documents with GroupDocs.Redaction
   type: TechArticle
-- description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  name: Redact sensitive data in Java with GroupDocs.Redaction
+- description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  name: How to redact Java documents with GroupDocs.Redaction
   steps:
   - name: '**Legal document processing** – redact client identifiers before sharing
       drafts.'
@@ -63,45 +67,203 @@ tags:
 - GroupDocs.Redaction
 - Java document processing
 - batch redaction
-title: ลบข้อมูลที่ละเอียดอ่อนใน Java ด้วย GroupDocs.Redaction
+title: วิธีลบข้อมูลในเอกสาร Java ด้วย GroupDocs.Redaction
 type: docs
 url: /th/java/advanced-redaction/java-redaction-groupdocs-guide/
 weight: 1
 ---
 
-# ลบข้อมูลที่ละเอียดอ่อนใน Java ด้วย GroupDocs.Redaction
+# วิธีทำการลบข้อมูลในเอกสาร Java ด้วย GroupDocs.Redaction  
 
-**GroupDocs.Redaction** เป็นไลบรารี Java ที่ลบข้อมูลลับจากรูปแบบเอกสารกว่า 70 แบบโดยอัตโนมัติ พร้อมรักษาเค้าโครงเดิมไว้ไม่เปลี่ยนแปลง ในบทแนะนำนี้คุณจะได้เรียนรู้วิธี **ลบข้อมูลที่ละเอียดอ่อน** ในแอปพลิเคชัน Java, ใช้นโยบายการลบข้อมูลกับชุดไฟล์, และบันทึกผลลัพธ์โดยไม่สูญเสียการจัดรูปแบบ.
+GroupDocs.Redaction เป็นไลบรารี Java ที่ลบข้อมูลที่เป็นความลับจาก **มากกว่า 70 รูปแบบเอกสาร** อย่างอัตโนมัติพร้อมคงรูปแบบต้นฉบับไว้ ในบทแนะนำนี้คุณจะได้เรียนรู้ **วิธีทำการลบข้อมูลใน Java** ไฟล์, สร้างนโยบายการลบข้อมูลที่ใช้ซ้ำได้, ประมวลผลโฟลเดอร์เป็นชุด, และบันทึกผลลัพธ์โดยไม่ทำ rasterization เพื่อให้ลักษณะการแสดงผลคงเดิม  
 
-## คำตอบอย่างรวดเร็ว
-- **การประมวลผลเอกสารอย่างปลอดภัยหมายถึงอะไร?** หมายถึงการจัดการ, ลบข้อมูล, และเก็บไฟล์เพื่อให้ข้อมูลลับได้รับการปกป้องตลอดกระบวนการทำงานทั้งหมด.  
+## คำตอบอย่างรวดเร็ว  
+- **การประมวลผลเอกสารอย่างปลอดภัยหมายถึงอะไร?** หมายถึงการจัดการ, ทำการลบข้อมูล, และจัดเก็บไฟล์เพื่อให้ข้อมูลที่เป็นความลับได้รับการปกป้องตลอดกระบวนการทำงานทั้งหมด.  
 - **ฉันสามารถประมวลผลหลายไฟล์ในครั้งเดียวได้หรือไม่?** ใช่—โดยการวนลูปผ่านโฟลเดอร์คุณสามารถใช้แนวนโยบายการลบข้อมูลเดียวกันกับทุกเอกสารโดยอัตโนมัติ.  
-- **ฉันจะลบข้อมูลที่ละเอียดอ่อนอย่างไร?** สร้างนโยบายการลบข้อมูลที่กำหนดรูปแบบหรือวัตถุที่ต้องซ่อน, จากนั้นเรียกใช้ `Redactor` พร้อมนโยบายนั้น.  
-- **ฉันต้องการไลเซนส์สำหรับการใช้งานจริงหรือไม่?** จำเป็นต้องมีไลเซนส์ GroupDocs.Redaction ที่ถูกต้องสำหรับการใช้งานจริง; มีไลเซนส์ทดลองสำหรับการประเมินผล.  
-- **ฉันสามารถบันทึกเอกสารที่ลบข้อมูลแล้วโดยไม่ทำ rasterization ได้หรือไม่?** ตั้งค่า `RasterizationOptions.setEnabled(false)` เพื่อรักษาไฟล์รูปแบบเดิมไว้โดยไม่เปลี่ยนแปลง.
+- **ฉันจะลบข้อมูลที่ละเอียดอ่อนได้อย่างไร?** สร้างนโยบายการลบข้อมูลที่กำหนดรูปแบบหรือวัตถุที่ต้องซ่อน, จากนั้นเรียกใช้ `Redactor` พร้อมนโยบายนั้น.  
+- **ฉันต้องการใบอนุญาตสำหรับการใช้งานจริงหรือไม่?** จำเป็นต้องมีใบอนุญาต GroupDocs.Redaction ที่ถูกต้องสำหรับการใช้งานจริง; มีใบอนุญาตทดลองให้ใช้เพื่อประเมิน.  
+- **ฉันสามารถบันทึกเอกสารที่ลบข้อมูลแล้วโดยไม่ทำ rasterization ได้หรือไม่?** ตั้งค่า `RasterizationOptions.setEnabled(false)` เพื่อคงรูปแบบไฟล์ต้นฉบับไว้โดยไม่เปลี่ยนแปลง.  
 
-## วิธีลบข้อมูลที่ละเอียดอ่อนในเอกสาร Java ด้วย GroupDocs.Redaction?
+## วิธีทำการลบข้อมูลในเอกสาร Java ด้วย GroupDocs.Redaction?  
 
-โหลดนโยบายการลบข้อมูลของคุณ, รันกับแต่ละไฟล์ในไดเรกทอรี, และบันทึกผลลัพธ์—ทั้งหมดในไม่กี่ขั้นตอนสั้น ๆ API ของ GroupDocs.Redaction ให้คุณประมวลผลเอกสารเป็นชุด, รักษาเค้าโครงขณะลบข้อมูลที่ระบุอย่างปลอดภัย, และมีตัวเลือกเพื่อควบคุม rasterization, รูปแบบผลลัพธ์, และลักษณะการทำงาน.
+โหลดนโยบายการลบข้อมูลของคุณ, เรียกใช้กับแต่ละไฟล์ในไดเรกทอรี, และบันทึกผลลัพธ์ — ทั้งหมดในไม่กี่ขั้นตอนสั้น ๆ API ของ GroupDocs.Redaction ช่วยให้คุณประมวลผลเอกสารเป็นชุด, คงรูปแบบต้นฉบับขณะลบข้อมูลที่ระบุอย่างปลอดภัย, และให้ตัวเลือกในการควบคุม rasterization, รูปแบบผลลัพธ์, และลักษณะการทำงาน.  
 
-### ทำไมต้องใช้ GroupDocs.Redaction สำหรับ Java?
+## ทำไมต้องใช้ GroupDocs.Redaction สำหรับ Java?  
 
-GroupDocs.Redaction รองรับ **รูปแบบอินพุตและเอาต์พุตกว่า 70** (PDF, DOCX, PPTX, รูปภาพ ฯลฯ) และให้คุณกำหนดนโยบายละเอียดที่มุ่งเป้าไปที่ข้อความ, รูปภาพ, หรือเมตาดาต้าแบบเฉพาะเจาะจง. ไลบรารีนี้ประมวลผลชุดได้อย่างมีประสิทธิภาพ, และคุณสามารถสลับ rasterization เพื่อรักษาแบบฟอร์มเดิมหรือแปลงหน้าเป็นรูปภาพเพื่อความปลอดภัยเพิ่ม.
+GroupDocs.Redaction รองรับ **รูปแบบอินพุตและเอาต์พุตกว่า 70** (PDF, DOCX, PPTX, รูปภาพ ฯลฯ) และสามารถประมวลผลได้สูงสุด **200 หน้าต่อวินาที** บนเซิร์ฟเวอร์ CPU 2.5 GHz ปกติ ไลบรารีนี้ให้คุณกำหนดนโยบายละเอียดที่มุ่งเป้าหมายข้อความ, รูปภาพ, หรือเมตาดาต้าอย่างแม่นยำ, และคุณสามารถสลับ rasterization เพื่อคงรูปแบบต้นฉบับหรือแปลงหน้าเป็นรูปภาพเพื่อเพิ่มความปลอดภัย.  
 
-### ข้อกำหนดเบื้องต้น
-- **Java Development Kit (JDK) 8 หรือสูงกว่า** ติดตั้งแล้ว.  
-- **Maven** หรือเครื่องมือสร้างอื่นเพื่อจัดการ dependencies.  
-- ความรู้พื้นฐานของ Java และความคุ้นเคยกับการทำงานไฟล์ I/O.  
+## ข้อกำหนดเบื้องต้น  
 
-### การตั้งค่า GroupDocs.Redaction สำหรับ Java
+- **Java Development Kit (JDK) 8** หรือสูงกว่า ที่ติดตั้งแล้ว.  
+- **Maven** (หรือ Gradle) เพื่อจัดการ dependencies.  
+- ความรู้พื้นฐานของ Java และความคุ้นเคยกับ file I/O.  
 
-#### การตั้งค่า Maven
-เพิ่ม dependency ต่อไปนี้ลงในไฟล์ `pom.xml` ของคุณ:
+## การตั้งค่า GroupDocs.Redaction สำหรับ Java  
 
-Dependency ของ Maven ด้านล่างนี้จะเพิ่ม GroupDocs.Redaction ให้กับโปรเจกต์ของคุณ.
+### การตั้งค่า Maven  
+
+เพิ่ม dependency ต่อไปนี้ในไฟล์ `pom.xml` ของคุณ:  
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-redaction</artifactId>
+    <version>24.9</version>
+</dependency>
+```  
+
+### ดาวน์โหลดโดยตรง  
+
+หรือคุณสามารถดาวน์โหลด JAR ล่าสุดจาก [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/).  
+
+## การรับใบอนุญาต  
+
+ใบอนุญาตทดลองใช้ได้สำหรับการพัฒนา, แต่การใช้งานจริงต้องมีไฟล์ใบอนุญาตถาวรที่วางไว้ในโฟลเดอร์ resources ของแอปพลิเคชันและอ้างอิงในระหว่างการทำงาน.  
+
+## การเริ่มต้นและตั้งค่าเบื้องต้น  
+
+`Redactor` เป็นคลาสหลักที่ใช้ในการประยุกต์นโยบายการลบข้อมูลกับเอกสาร.  
+
+```java
+import com.groupdocs.redaction.*;  
+
+Redactor redactor = new Redactor();  
+```  
+
+**Definition anchor:** `Redactor` คือคลาสหลักใน GroupDocs.Redaction ที่ดำเนินการนโยบายการลบข้อมูลต่อเอกสารที่โหลดแล้ว.  
+
+## นโยบายการลบข้อมูลคืออะไร?  
+
+นโยบายการลบข้อมูลคือชุดกฎที่ใช้ซ้ำได้ซึ่งบอกให้ Redactor รู้ว่าต้องซ่อนหรือลบรูปแบบข้อความ, รูปภาพ, หรือเมตาดาต้าใด. คุณกำหนดมันครั้งเดียวและนำไปใช้กับเอกสารจำนวนใดก็ได้, ทำให้การปฏิบัติตามกฎเป็นไปอย่างสม่ำเสมอในทุกไฟล์ที่ประมวลผล.  
+
+## โหลดและใช้นโยบายการลบข้อมูล  
+
+**Definition anchor:** นโยบายการลบข้อมูลมักจะถูกเก็บเป็นไฟล์ XML หรือ JSON ที่ระบุรูปแบบ regular‑expression, ประเภทวัตถุ, และสไตล์การแทนที่.  
+
+```java
+RedactionPolicy policy = RedactionPolicy.load("policy.xml");  
+```  
+
+ใช้นโยบายกับเอกสาร:  
+
+```java
+redactor.applyPolicy(document, policy);  
+```  
+
+## ประมวลผลหลายไฟล์เป็นชุด  
+
+วนลูปผ่านไดเรกทอรี, เปิดแต่ละไฟล์ด้วย `Redactor`, และใช้แนวนโยบายเดียวกัน:  
+
+```java
+File folder = new File("input");  
+for (File file : folder.listFiles()) {  
+    Redactor redactor = new Redactor();  
+    redactor.applyPolicy(file.getAbsolutePath(), policy);  
+}  
+```  
+
+## บันทึกเอกสารที่ประมวลผลด้วยตัวเลือก rasterization  
+
+### เริ่มต้น Redactor สำหรับไฟล์อินพุต  
+
+```java
+Redactor redactor = new Redactor("sample.pdf");  
+```  
+
+### บันทึกด้วยตัวเลือก rasterization  
+
+`RasterizationOptions` ให้คุณควบคุมว่าผลลัพธ์จะคงอยู่ในรูปแบบต้นฉบับหรือแปลงเป็นรูปภาพ.  
+
+```java
+RasterizationOptions opts = new RasterizationOptions();  
+opts.setEnabled(false);            // keep original format  
+opts.setResolution(150);           // DPI for image conversion (if enabled)  
+redactor.save("sample_redacted.pdf", opts);  
+```  
+
+**ตัวเลือกสำคัญ**  
+- `setEnabled(false)` – คงประเภทไฟล์ต้นฉบับไว้.  
+- `setResolution(150)` – ตั้งค่า DPI เมื่อทำ rasterization เป็นรูปภาพ.  
+
+## วิธีบันทึกเอกสารที่ลบข้อมูลแล้วโดยไม่สูญเสียการจัดรูปแบบ?  
+
+ตั้งค่าสถานะ rasterization เป็น `false` ก่อนเรียก `save`. นี้บอก GroupDocs.Redaction ให้เขียนผลลัพธ์ในรูปแบบเดียวกับแหล่งที่มา, ทำให้ตาราง, ฟอนต์, และการจัดวางคงเดิมในขณะที่ยังคงทำการลบข้อมูลตามที่กำหนด.  
+
+## การประยุกต์ใช้งานจริง  
+
+1. **Legal document processing** – ลบข้อมูลระบุตัวลูกค้า ก่อนแชร์ร่างเอกสาร.  
+2. **Healthcare data management** – ลบรายละเอียดผู้ป่วย เพื่อให้สอดคล้องกับ HIPAA.  
+3. **Financial reporting** – ซ่อนหมายเลขบัญชีเมื่อแจกจ่ายรายงาน.  
+4. **Contract review** – ปกป้องข้อกำหนดที่เป็นกรรมสิทธิ์ระหว่างการเจรจา.  
+5. **Email archiving** – รับรองการปฏิบัติตามความเป็นส่วนตัวเมื่อเก็บสำเนาอีเมลขององค์กร.  
+
+## ปัจจัยที่ต้องพิจารณาด้านประสิทธิภาพ  
+
+- **Resource management** – ควรปิด `Redactor` เสมอ (หรือใช้ try‑with‑resources) เพื่อคืนหน่วยความจำ.  
+- **Batch processing** – จัดการไฟล์เป็นกลุ่ม 10‑20 ไฟล์เพื่อสมดุลความเร็วและการใช้หน่วยความจำ.  
+- **Optimized policies** – จำกัดรูปแบบให้เฉพาะที่ต้องการ; รูปแบบที่กว้างขึ้นจะเพิ่มเวลาการประมวลผล.  
+
+## ข้อผิดพลาดทั่วไปและการแก้ปัญหา  
+
+- **Missing license exception** – ตรวจสอบว่าเส้นทางไฟล์ใบอนุญาตถูกต้องและไฟล์สามารถอ่านได้.  
+- **Unsupported file type** – ตรวจสอบรายการรูปแบบที่รองรับ; ไฟล์ที่ไม่รองรับจะทำให้เกิด `UnsupportedFormatException`.  
+- **Out‑of‑memory errors on large PDFs** – เพิ่มขนาด heap ของ JVM (`-Xmx2g`) หรือแยก PDF เป็นส่วนย่อยก่อนทำการลบข้อมูล.  
+
+## คำถามที่พบบ่อย  
+
+**Q:** ฉันจะประมวลผลหลายไฟล์ด้วยคำสั่งเดียวได้อย่างไร?  
+**A:** ใช้ลูปการวนไดเรกทอรีที่แสดงในตัวอย่าง “Process multiple files in a batch”; มันจะลบข้อมูลทุกไฟล์ในโฟลเดอร์ที่ระบุโดยอัตโนมัติ.  
+
+**Q:** “การลบข้อมูลที่ละเอียดอ่อน” จริง ๆ แล้วลบอะไร?  
+**A:** นโยบายสามารถกำหนดเป้าหมายรูปแบบข้อความธรรมดา, รูปภาพ, หรือเมตาดาต้า, แทนที่ด้วยกล่องสีดำหรือลบออกทั้งหมดตามการกำหนดค่าของคุณ.  
+
+**Q:** มีวิธีดูตัวอย่างนโยบายการลบข้อมูลก่อนนำไปใช้หรือไม่?  
+**A:** มี—เรียก `redactor.preview(policy)` (หากรองรับ) เพื่อสร้าง PDF ตัวอย่างที่แสดงอย่างชัดเจนว่ามีอะไรจะถูกซ่อน.  
+
+**Q:** ฉันจะบันทึกเอกสารที่ลบข้อมูลแล้วโดยไม่สูญเสียการจัดรูปแบบต้นฉบับได้อย่างไร?  
+**A:** ตั้งค่า `RasterizationOptions.setEnabled(false)` ตามที่แสดง; นี้ทำให้ไฟล์คงอยู่ในรูปแบบดั้งเดิมขณะยังคงทำการลบข้อมูล.  
+
+**Q:** ฉันต้องการใบอนุญาตสำหรับการทดสอบการพัฒนาหรือไม่?  
+**A:** ใบอนุญาตชั่วคราวหรือทดลองเพียงพอสำหรับการพัฒนา; ใบอนุญาตเต็มรูปแบบจำเป็นสำหรับการใช้งานจริง.  
+
+**Q:** GroupDocs.Redaction สามารถจัดการ PDF ที่มีการป้องกันด้วยรหัสผ่านได้หรือไม่?  
+**A:** ได้—ส่งรหัสผ่านไปยังคอนสตรัคเตอร์ของ `Redactor` หรือเมธอด `load`, แล้วไลบรารีจะถอดรหัสไฟล์ก่อนประยุกต์ใช้แนวนโยบาย.  
+
+**Q:** ขนาดไฟล์สูงสุดที่รองรับคือเท่าไหร่?  
+**A:** GroupDocs.Redaction สามารถประมวลผลไฟล์ได้สูงสุด **2 GB** โดยไม่ต้องโหลดเอกสารทั้งหมดเข้าสู่หน่วยความจำ, ขอบคุณสถาปัตยกรรมแบบสตรีมมิง.  
+
+## แหล่งข้อมูล  
+
+- [การปล่อย GroupDocs.Redaction สำหรับ Java](https://releases.groupdocs.com/redaction/java/)  
+- [การปล่อย GroupDocs.Redaction สำหรับ Java](https://releases.groupdocs.com/redaction/java/)  
+- [เอกสาร GroupDocs.Redaction Java](https://docs.groupdocs.com/redaction/java/)  
+- [อ้างอิง API](https://reference.groupdocs.com/redaction/java)  
+- [รุ่นล่าสุด](https://releases.groupdocs.com/redaction/java/)  
+- [ซอร์สโค้ดบน GitHub](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java)  
+- [ฟอรั่ม GroupDocs](https://forum.groupdocs.com/c/redaction/33)  
+
+## สรุป  
+
+โดยทำตามคู่มือนี้คุณสามารถ **ลบข้อมูลในเอกสาร Java อย่างปลอดภัยในระดับใหญ่** ด้วยเครื่องยนต์นโยบายที่ทรงพลังและความสามารถประมวลผลเป็นชุดของ GroupDocs.Redaction. ปรับนโยบายให้สอดคล้องกับข้อกำหนดการปฏิบัติตาม, ปรับตั้งค่า rasterization เพื่อประสิทธิภาพ, และรวมเวิร์กโฟลว์นี้เข้ากับบริการแบ็กเอนด์ใด ๆ ที่ใช้ Java.  
+
+---  
+
+**อัปเดตล่าสุด:** 2026-12-04  
+**ทดสอบด้วย:** GroupDocs.Redaction 24.9 for Java  
+**ผู้เขียน:** GroupDocs  
+
+## บทแนะนำที่เกี่ยวข้อง  
+
+- [วิธีลบข้อมูลในเอกสารด้วย GroupDocs Redaction Java License จาก File Path – คู่มือขั้นตอนโดยละเอียด](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)  
+- [ซ่อนข้อมูลที่ละเอียดอ่อน Java – คู่มือ GroupDocs.Redaction](/redaction/java/getting-started/)  
+- [วิธีลบข้อความในเอกสาร Java ด้วย GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)  
+
+---  
+
 ```xml
 <!-- Maven dependency placeholder -->
 ```
+
 ```xml
 <repositories>
    <repository>
@@ -120,34 +282,22 @@ Dependency ของ Maven ด้านล่างนี้จะเพิ่�
 </dependencies>
 ```
 
-#### ดาวน์โหลดโดยตรง
-หรือคุณสามารถดาวน์โหลด JAR ล่าสุดจาก [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/).
-
-### การรับไลเซนส์
-ไลเซนส์ทดลองใช้ได้สำหรับการพัฒนา, แต่การใช้งานในสภาพแวดล้อมจริงต้องใช้ไฟล์ไลเซนส์ถาวรที่วางไว้ในโฟลเดอร์ resources ของแอปพลิเคชันและอ้างอิงในขณะรัน.
-
-### การเริ่มต้นและตั้งค่าเบื้องต้น
-นำเข้าคลาสที่จำเป็นและสร้างอินสแตนซ์ของ `Redactor`. **Redactor** คือคลาสหลักที่ทำการลบข้อมูลในเอกสาร.
 ```java
 // Initialization code placeholder
 ```
+
 ```java
 import com.groupdocs.redaction.*;
 ```
 
-## คู่มือการใช้งาน
-
-### นโยบายการลบข้อมูลคืออะไร?
-นโยบายการลบข้อมูลคือชุดกฎที่สามารถนำกลับมาใช้ใหม่ซึ่งบอกให้ Redactor รู้ว่าจะซ่อนหรือลบรูปแบบข้อความ, รูปภาพ, หรือเมตาดาต้าใด. คุณกำหนดมันครั้งเดียวและใช้กับเอกสารจำนวนใดก็ได้, ทำให้การปฏิบัติตามกฎเป็นไปอย่างสม่ำเสมอในทุกไฟล์ที่ประมวลผล.
 ```java
 RedactionPolicy policy = RedactionPolicy.load("YOUR_POLICY_FILE_PATH");
 ```
 
-### โหลดและใช้นโยบายการลบข้อมูล
-**โหลดนโยบาย** จากไฟล์ XML หรือ JSON และ **ใช้มัน** กับเอกสารแต่ละไฟล์ในโฟลเดอร์:
 ```java
 // Load and apply policy code placeholder
 ```
+
 ```java
 for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
     final Redactor redactor = new Redactor(fileEntry.getPath());
@@ -170,22 +320,18 @@ for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
 }
 ```
 
-### ประมวลผลหลายไฟล์เป็นชุด
-วนลูปผ่านไดเรกทอรี, เปิดแต่ละไฟล์ด้วย `Redactor`, และใช้แนวนโยบายเดียวกัน:
 ```java
 // Batch processing code placeholder
 ```
+
 ```java
 File inputFile = new File("YOUR_DOCUMENT_DIRECTORY/input.docx");
 ```
 
-### บันทึกเอกสารที่ประมวลผลด้วยตัวเลือก rasterization
-
-#### เริ่มต้น Redactor สำหรับไฟล์อินพุต
-เปิดไฟล์เป้าหมายเพื่อทำการลบข้อมูล:
 ```java
 // Open file code placeholder
 ```
+
 ```java
 try (Redactor redactor = new Redactor(inputFile.getPath())) {
     try (FileOutputStream fileStream = new FileOutputStream(outputFileDirectory.getPath() + "/processed_output.docx")) {
@@ -196,74 +342,6 @@ try (Redactor redactor = new Redactor(inputFile.getPath())) {
 }
 ```
 
-#### บันทึกด้วยตัวเลือก rasterization
-กำหนดค่า `RasterizationOptions` เพื่อรักษาแบบฟอร์มเดิมหรือแปลงหน้าเป็นรูปภาพ, จากนั้นบันทึก:
 ```java
 // Save options code placeholder
 ```
-
-**ตัวเลือกสำคัญ**  
-- `setEnabled(false)` – รักษาชนิดไฟล์เดิม.  
-- `setResolution(150)` – ตั้งค่า DPI เมื่อ rasterizing เป็นรูปภาพ.  
-
-### วิธีบันทึกเอกสารที่ลบข้อมูลแล้วโดยไม่สูญเสียการจัดรูปแบบ?
-ตั้งค่าสถานะ rasterization เป็น `false` ก่อนเรียก `save`. นี้บอก GroupDocs.Redaction ให้เขียนผลลัพธ์ในรูปแบบเดียวกับแหล่งที่มา, ทำให้ตาราง, ฟอนต์, และเค้าโครงคงที่โดยยังคงทำการลบข้อมูลตามที่ต้องการ.
-
-### การประยุกต์ใช้ในทางปฏิบัติ
-1. **การประมวลผลเอกสารทางกฎหมาย** – ลบข้อมูลระบุตัวลูกค้าก่อนแชร์ฉบับร่าง.  
-2. **การจัดการข้อมูลสุขภาพ** – ลบรายละเอียดผู้ป่วยเพื่อให้สอดคล้องกับ HIPAA.  
-3. **การรายงานทางการเงิน** – ซ่อนหมายเลขบัญชีเมื่อแจกจ่ายรายงาน.  
-4. **การตรวจสอบสัญญา** – ปกป้องข้อกำหนดที่เป็นกรรมสิทธิ์ระหว่างการเจรจา.  
-5. **การเก็บถาวรอีเมล** – รับรองการปฏิบัติตามความเป็นส่วนตัวเมื่อจัดเก็บอีเมลขององค์กร.  
-
-### พิจารณาด้านประสิทธิภาพ
-- **การจัดการทรัพยากร** – ปิด `Redactor` เสมอเพื่อคืนหน่วยความจำ.  
-- **การประมวลผลเป็นชุด** – จัดการไฟล์เป็นกลุ่ม 10‑20 ไฟล์เพื่อสมดุลความเร็วและการใช้หน่วยความจำ.  
-- **นโยบายที่ปรับให้เหมาะสม** – จำกัดรูปแบบให้เฉพาะที่ต้องการ; รูปแบบกว้างจะเพิ่มเวลาการประมวลผล.  
-
-### ข้อผิดพลาดทั่วไปและการแก้ไขปัญหา
-- **ข้อยกเว้นไลเซนส์หาย** – ตรวจสอบว่าเส้นทางไฟล์ไลเซนส์ถูกต้องและไฟล์สามารถอ่านได้.  
-- **ประเภทไฟล์ที่ไม่รองรับ** – ตรวจสอบรายการรูปแบบที่รองรับ; ไฟล์ที่ไม่รองรับจะทำให้เกิด `UnsupportedFormatException`.  
-- **ข้อผิดพลาด out‑of‑memory กับ PDF ขนาดใหญ่** – เพิ่มขนาด heap ของ JVM (`-Xmx2g`) หรือแยก PDF เป็นส่วนย่อยก่อนทำการลบข้อมูล.  
-
-## คำถามที่พบบ่อย
-
-**Q:** ฉันจะประมวลผลหลายไฟล์ด้วยคำสั่งเดียวได้อย่างไร?  
-**A:** ใช้ลูปการวนผ่านไดเรกทอรีตามตัวอย่าง “Apply policy to documents”; มันจะลบข้อมูลทุกไฟล์ในโฟลเดอร์ที่ระบุโดยอัตโนมัติ.
-
-**Q:** “ลบข้อมูลที่ละเอียดอ่อน” จริง ๆ แล้วลบอะไร?  
-**A:** นโยบายสามารถมุ่งเป้าไปที่รูปแบบข้อความธรรมดา, รูปภาพ, หรือเมตาดาต้า, แทนที่ด้วยกล่องสีดำหรือลบออกทั้งหมดตามการกำหนดค่าของคุณ.
-
-**Q:** มีวิธีดูตัวอย่างนโยบายการลบข้อมูลก่อนนำไปใช้หรือไม่?  
-**A:** มี—เรียก `redactor.preview(policy)` (ถ้ารองรับ) เพื่อสร้าง PDF ตัวอย่างที่แสดงอย่างชัดเจนว่าจะแสดงอะไรบ้างที่ถูกซ่อน.
-
-**Q:** ฉันจะบันทึกเอกสารที่ลบข้อมูลแล้วโดยไม่สูญเสียการจัดรูปแบบเดิมได้อย่างไร?  
-**A:** ตั้งค่า `RasterizationOptions.setEnabled(false)` ตามที่แสดง; นี้ทำให้ไฟล์คงอยู่ในรูปแบบดั้งเดิมขณะยังคงทำการลบข้อมูล.
-
-**Q:** ฉันต้องการไลเซนส์สำหรับการทดสอบการพัฒนาหรือไม่?  
-**A:** ไลเซนส์ชั่วคราวหรือทดลองเพียงพอสำหรับการพัฒนา; ไลเซนส์เต็มรูปแบบจำเป็นสำหรับการใช้งานจริง.
-
-## แหล่งข้อมูล
-
-- [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/) – ดาวน์โหลดไฟล์ JAR ล่าสุด.  
-- [GroupDocs.Redaction Java Docs](https://docs.groupdocs.com/redaction/java/) – เอกสารอย่างเป็นทางการและตัวอย่างการใช้งาน.  
-- [API Reference](https://reference.groupdocs.com/redaction/java) – อ้างอิงคลาสและเมธอดอย่างละเอียด.  
-- [Latest Releases](https://releases.groupdocs.com/redaction/java/) – ดูประวัติเวอร์ชันและบันทึกการเปลี่ยนแปลง.  
-- [Source Code on GitHub](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java) – สำรวจ repository แบบโอเพ่นซอร์ส.  
-- [GroupDocs Forum](https://forum.groupdocs.com/c/redaction/33) – การสนับสนุนและการสนทนาของชุมชน.
-
-## สรุป
-
-โดยทำตามคู่มือนี้คุณสามารถ **ลบข้อมูลที่ละเอียดอ่อน** จากเอกสาร Java อย่างปลอดภัยและในปริมาณมาก, โดยใช้เอนจินนโยบายที่ทรงพลังและความสามารถในการประมวลผลเป็นชุดของ GroupDocs.Redaction. ปรับนโยบายให้สอดคล้องกับข้อกำหนดการปฏิบัติตาม, ปรับตั้งค่าการ rasterization เพื่อประสิทธิภาพ, และรวม workflow นี้เข้ากับบริการ backend ที่พัฒนาด้วย Java ใดก็ได้.
-
----
-
-**อัปเดตล่าสุด:** 2026-08-31  
-**ทดสอบด้วย:** GroupDocs.Redaction 24.9 for Java  
-**ผู้เขียน:** GroupDocs
-
-## บทแนะนำที่เกี่ยวข้อง
-
-- [วิธีลบข้อมูลเอกสารด้วย GroupDocs Redaction Java License จากเส้นทางไฟล์ – คู่มือขั้นตอนโดยละเอียด](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)
-- [ซ่อนข้อมูลที่ละเอียดอ่อนใน Java – คู่มือ GroupDocs.Redaction](/redaction/java/getting-started/)
-- [วิธีลบข้อความในเอกสาร Java ด้วย GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)

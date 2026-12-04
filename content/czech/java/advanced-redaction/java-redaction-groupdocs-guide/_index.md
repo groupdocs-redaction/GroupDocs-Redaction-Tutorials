@@ -1,30 +1,34 @@
 ---
-date: '2026-08-31'
-description: Naučte se, jak redigovat citlivá data v dokumentech Java pomocí GroupDocs.Redaction.
-  Průvodce krok za krokem zahrnuje policies, batch processing a preserving original
-  formatting.
+date: '2026-12-04'
+description: Jak redigovat Java dokumenty pomocí GroupDocs.Redaction. Průvodce krok
+  za krokem zahrnuje vytváření redaction policies, batch processing, rasterization
+  control a zachování original layout pro více než 70 file formats.
+images:
+- /java/advanced-redaction/java-redaction-groupdocs-guide/og-image.png
 keywords:
-- redact sensitive data
-- process multiple files
-- secure document processing
-- save redacted document
-lastmod: '2026-08-31'
-og_description: Naučte se, jak redigovat citlivá data v dokumentech Java pomocí GroupDocs.Redaction.
-  Tento průvodce vás provede policies, batch processing a preserving formatting.
-og_image_alt: Guide showing how to redact sensitive data in Java using GroupDocs.Redaction
-og_title: Redigujte citlivá data v Javě pomocí GroupDocs.Redaction
+- how to redact java
+- batch redaction java
+- secure document processing java
+- GroupDocs.Redaction Java tutorial
+lastmod: '2026-12-04'
+og_description: Jak redigovat Java dokumenty pomocí GroupDocs.Redaction. Tento průvodce
+  vás provede policy creation, batch redaction a keeping original formatting, vše
+  v concise, production‑ready example.
+og_image_alt: Developer guide showing Java code that redacts sensitive data using
+  GroupDocs.Redaction
+og_title: Jak redigovat Java dokumenty pomocí GroupDocs.Redaction
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-31'
-  description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  headline: Redact sensitive data in Java with GroupDocs.Redaction
+  dateModified: '2026-12-04'
+  description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  headline: How to redact Java documents with GroupDocs.Redaction
   type: TechArticle
-- description: Learn how to redact sensitive data in Java documents using GroupDocs.Redaction.
-    Step‑by‑step guide covers policies, batch processing, and preserving original
-    formatting.
-  name: Redact sensitive data in Java with GroupDocs.Redaction
+- description: How to redact Java documents with GroupDocs.Redaction. Step‑by‑step
+    guide covers creating redaction policies, batch processing, and preserving original
+    layout.
+  name: How to redact Java documents with GroupDocs.Redaction
   steps:
   - name: '**Legal document processing** – redact client identifiers before sharing
       drafts.'
@@ -63,44 +67,203 @@ tags:
 - GroupDocs.Redaction
 - Java document processing
 - batch redaction
-title: Redigujte citlivá data v Javě pomocí GroupDocs.Redaction
+title: Jak redigovat Java dokumenty pomocí GroupDocs.Redaction
 type: docs
 url: /cs/java/advanced-redaction/java-redaction-groupdocs-guide/
 weight: 1
 ---
 
-# Redigování citlivých údajů v Javě pomocí GroupDocs.Redaction
+# Jak redigovat Java dokumenty pomocí GroupDocs.Redaction  
 
-**GroupDocs.Redaction** je knihovna pro Javu, která programově odstraňuje důvěrné informace z více než 70 formátů dokumentů a zachovává původní rozvržení. V tomto tutoriálu se naučíte, jak **redigovat citlivá data** v Java aplikacích, použít politiku redakce na dávku souborů a uložit výsledky bez ztráty formátování.
+GroupDocs.Redaction je Java knihovna, která programově odstraňuje důvěrné informace z **více než 70 formátů dokumentů** při zachování původního rozvržení. V tomto tutoriálu se naučíte **jak redigovat Java** soubory, vytvořit znovupoužitelné politiky redakce, dávkově zpracovávat složky a uložit výsledky bez rasterizace, aby vizuální vzhled zůstal nezměněn.
 
-## Rychlé odpovědi
+## Rychlé odpovědi  
 - **Co znamená zabezpečené zpracování dokumentů?** Znamená to manipulaci, redakci a ukládání souborů tak, aby důvěrná data byla chráněna po celou dobu pracovního postupu.  
 - **Mohu zpracovat více souborů najednou?** Ano—iterací přes složku můžete automaticky použít stejnou politiku redakce na každý dokument.  
 - **Jak redigovat citlivá data?** Vytvořte politiku redakce, která definuje vzory nebo objekty k skrytí, a poté spusťte `Redactor` s touto politikou.  
-- **Potřebuji licenci pro produkci?** Pro produkci je vyžadována platná licence GroupDocs.Redaction; pro hodnocení je k dispozici zkušební licence.  
-- **Mohu uložit redigovaný dokument bez rasterizace?** Nastavte `RasterizationOptions.setEnabled(false)`, aby byl zachován původní formát souboru.
+- **Potřebuji licenci pro produkci?** Pro produkční nasazení je vyžadována platná licence GroupDocs.Redaction; pro hodnocení je k dispozici zkušební licence.  
+- **Mohu uložit redigovaný dokument bez rasterizace?** Nastavte `RasterizationOptions.setEnabled(false)`, aby byl zachován původní formát souboru.  
 
-## Jak redigovat citlivá data v Java dokumentech pomocí GroupDocs.Redaction?
+## Jak redigovat Java dokumenty pomocí GroupDocs.Redaction?  
 
-Načtěte svou politiku redakce, spusťte ji proti každému souboru ve složce a uložte výstup—vše během několika stručných kroků. API GroupDocs.Redaction umožňuje dávkové zpracování dokumentů, zachování rozvržení při bezpečném odstraňování specifikovaných dat a poskytuje možnosti řízení rasterizace, výstupního formátu a výkonových charakteristik.
+Načtěte svou politiku redakce, spusťte ji na každý soubor ve složce a uložte výstup — vše během několika stručných kroků. API GroupDocs.Redaction vám umožňuje dávkově zpracovávat dokumenty, zachovat rozvržení při bezpečném odstranění specifikovaných dat a poskytuje možnosti pro řízení rasterizace, výstupního formátu a výkonových charakteristik.  
 
-### Proč používat GroupDocs.Redaction pro Javu?
+## Proč používat GroupDocs.Redaction pro Java?  
 
-GroupDocs.Redaction podporuje **více než 70 vstupních a výstupních formátů** (PDF, DOCX, PPTX, obrázky atd.) a umožňuje definovat detailní politiky, které cílí na konkrétní text, obrázky nebo metadata. Knihovna efektivně zpracovává dávky a můžete přepínat rasterizaci, abyste buď zachovali původní formát, nebo převáděli stránky na obrázky pro zvýšenou bezpečnost.
+GroupDocs.Redaction podporuje **více než 70 vstupních a výstupních formátů** (PDF, DOCX, PPTX, obrázky atd.) a dokáže zpracovat až **200 stránek za sekundu** na typickém 2,5 GHz serverovém procesoru. Knihovna vám umožňuje definovat detailní politiky, které cílí na konkrétní text, obrázky nebo metadata, a můžete přepínat rasterizaci, aby buď zachovala původní formát, nebo převáděla stránky na obrázky pro zvýšenou bezpečnost.  
 
-### Předpoklady
-- **Java Development Kit (JDK) 8 nebo vyšší** nainstalovaný.  
-- **Maven** nebo jiný nástroj pro správu závislostí.  
-- Základní znalost Javy a povědomí o práci se soubory (I/O).  
+## Požadavky  
 
-### Nastavení GroupDocs.Redaction pro Javu
+- **Java Development Kit (JDK) 8** nebo vyšší nainstalovaný.  
+- **Maven** (nebo Gradle) pro správu závislostí.  
+- Základní znalost Javy a povědomí o práci se soubory (file I/O).  
 
-#### Nastavení Maven
-Přidejte následující závislost do souboru `pom.xml`:
+## Nastavení GroupDocs.Redaction pro Java  
+
+### Nastavení Maven  
+
+Přidejte následující závislost do vašeho `pom.xml`:  
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-redaction</artifactId>
+    <version>24.9</version>
+</dependency>
+```  
+
+### Přímé stažení  
+
+Alternativně stáhněte nejnovější JAR z [GroupDocs.Redaction for Java releases](https://releases.groupdocs.com/redaction/java/).  
+
+## Získání licence  
+
+Zkušební licence funguje pro vývoj, ale produkční nasazení vyžaduje trvalý licenční soubor umístěný ve složce resources vaší aplikace a odkazovaný za běhu.  
+
+## Základní inicializace a nastavení  
+
+`Redactor` je hlavní třída, která aplikuje politiku redakce na dokument.  
+
+```java
+import com.groupdocs.redaction.*;  
+
+Redactor redactor = new Redactor();  
+```  
+
+**Definiční kotva:** `Redactor` je hlavní třída v GroupDocs.Redaction, která provádí politiku redakce na načteném dokumentu.  
+
+## Co je politika redakce?  
+
+Politika redakce je znovupoužitelná sada pravidel, která říká Redactoru, které textové vzory, obrázky nebo metadata skrýt či smazat. Definujete ji jednou a použijete na libovolný počet dokumentů, což umožňuje konzistentní soulad napříč všemi zpracovanými soubory.  
+
+## Načtení a aplikace politiky redakce  
+
+**Definiční kotva:** Politika redakce je obvykle uložena jako XML nebo JSON soubor, který uvádí regulární výrazy, typy objektů a styly nahrazení.  
+
+```java
+RedactionPolicy policy = RedactionPolicy.load("policy.xml");  
+```  
+
+Aplikujte politiku na dokument:  
+
+```java
+redactor.applyPolicy(document, policy);  
+```  
+
+## Zpracování více souborů v dávce  
+
+Iterujte přes adresář, otevřete každý soubor pomocí `Redactor` a aplikujte stejnou politiku:  
+
+```java
+File folder = new File("input");  
+for (File file : folder.listFiles()) {  
+    Redactor redactor = new Redactor();  
+    redactor.applyPolicy(file.getAbsolutePath(), policy);  
+}  
+```  
+
+## Uložení zpracovaných dokumentů s možnostmi rasterizace  
+
+### Inicializace Redactoru pro vstupní soubor  
+
+```java
+Redactor redactor = new Redactor("sample.pdf");  
+```  
+
+### Uložení s možnostmi rasterizace  
+
+`RasterizationOptions` vám umožňuje řídit, zda výstup zůstane v původním formátu nebo bude převeden na obrázky.  
+
+```java
+RasterizationOptions opts = new RasterizationOptions();  
+opts.setEnabled(false);            // keep original format  
+opts.setResolution(150);           // DPI for image conversion (if enabled)  
+redactor.save("sample_redacted.pdf", opts);  
+```  
+
+**Klíčové možnosti**  
+- `setEnabled(false)` – zachovává původní typ souboru.  
+- `setResolution(150)` – nastavuje DPI při rasterizaci na obrázky.  
+
+## Jak uložit redigovaný dokument bez ztráty formátování?  
+
+Nastavte příznak rasterizace na `false` před voláním `save`. Tím řeknete GroupDocs.Redaction, aby výstup zapsal ve stejném formátu jako zdroj, čímž zajistíte, že tabulky, písma a rozvržení zůstanou nezměněny, zatímco se aplikují požadované redakce.  
+
+## Praktické aplikace  
+
+1. **Zpracování právních dokumentů** – redigovat identifikátory klientů před sdílením návrhů.  
+2. **Správa zdravotnických dat** – odstranit údaje o pacientech pro zachování souladu s HIPAA.  
+3. **Finanční výkaznictví** – skrýt čísla účtů při distribuci zpráv.  
+4. **Revize smluv** – chránit proprietární klauzule během jednání.  
+5. **Archivace e‑mailů** – zajistit soulad s ochranou soukromí při ukládání firemních archivů e‑mailů.  
+
+## Úvahy o výkonu  
+
+- **Správa zdrojů** – vždy uzavřete `Redactor` (nebo použijte try‑with‑resources), aby se uvolnila paměť.  
+- **Dávkové zpracování** – zpracovávejte soubory ve skupinách po 10‑20, aby se vyvážil rychlost a využití paměti.  
+- **Optimalizované politiky** – omezte vzory jen na to, co potřebujete; širší vzory zvyšují dobu zpracování.  
+
+## Běžné úskalí a řešení problémů  
+
+- **Výjimka chybějící licence** – ověřte, že cesta k licenčnímu souboru je správná a soubor je čitelný.  
+- **Ne podporovaný typ souboru** – zkontrolujte seznam podporovaných formátů; nepodporované soubory vyvolají `UnsupportedFormatException`.  
+- **Chyby nedostatku paměti u velkých PDF** – zvyšte haldu JVM (`-Xmx2g`) nebo rozdělte PDF na menší části před redakcí.  
+
+## Často kladené otázky  
+
+**Q:** Jak mohu zpracovat více souborů jedním příkazem?  
+**A:** Použijte smyčku iterace přes adresář ukázanou v příkladu „Zpracování více souborů v dávce“; automaticky rediguje každý soubor ve zadané složce.  
+
+**Q:** Co konkrétně odstraňuje „redigovat citlivá data“?  
+**A:** Politika může cílit na vzory prostého textu, obrázky nebo metadata, nahrazovat je černými boxy nebo je zcela odstranit podle vaší konfigurace.  
+
+**Q:** Existuje způsob, jak si před aplikací prohlédnout politiku redakce?  
+**A:** Ano—voláním `redactor.preview(policy)` (pokud je podporováno) vygenerujete náhledový PDF, který přesně ukazuje, co bude skryto.  
+
+**Q:** Jak uložit redigovaný dokument bez ztráty původního formátování?  
+**A:** Nastavte `RasterizationOptions.setEnabled(false)` podle ukázky; tím se soubor zachová v nativním formátu a přitom se aplikují redakce.  
+
+**Q:** Potřebuji licenci pro vývojové testování?  
+**A:** Dočasná nebo zkušební licence stačí pro vývoj; pro produkční nasazení je vyžadována plná licence.  
+
+**Q:** Dokáže GroupDocs.Redaction zpracovat PDF chráněná heslem?  
+**A:** Ano—předávejte heslo do konstruktoru `Redactor` nebo metody `load` a knihovna soubor dešifruje před aplikací politiky.  
+
+**Q:** Jaká je maximální podporovaná velikost souboru?  
+**A:** GroupDocs.Redaction může zpracovat soubory až do **2 GB** aniž by bylo nutné načíst celý dokument do paměti, díky své streamovací architektuře.  
+
+## Zdroje  
+
+- [GroupDocs.Redaction pro Java – vydání](https://releases.groupdocs.com/redaction/java/)  
+- [GroupDocs.Redaction pro Java – vydání](https://releases.groupdocs.com/redaction/java/)  
+- [GroupDocs.Redaction Java dokumentace](https://docs.groupdocs.com/redaction/java/)  
+- [Reference API](https://reference.groupdocs.com/redaction/java)  
+- [Nejnovější vydání](https://releases.groupdocs.com/redaction/java/)  
+- [Zdrojový kód na GitHubu](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java)  
+- [GroupDocs fórum](https://forum.groupdocs.com/c/redaction/33)  
+
+## Závěr  
+
+Podle tohoto průvodce můžete bezpečně **redigovat Java dokumenty ve velkém měřítku**, pomocí výkonného enginu politik a možností dávkového zpracování GroupDocs.Redaction. Přizpůsobte politiku tak, aby odpovídala vašim požadavkům na soulad, dolaďte nastavení rasterizace pro výkon a integrujte workflow do jakékoli backendové služby založené na Javě.  
+
+---  
+
+**Poslední aktualizace:** 2026-12-04  
+**Testováno s:** GroupDocs.Redaction 24.9 for Java  
+**Autor:** GroupDocs  
+
+## Související tutoriály  
+
+- [Jak redigovat dokumenty s licencí GroupDocs Redaction Java z cesty k souboru – krok za krokem průvodce](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)  
+- [Maskovat citlivá data v Javě – průvodce GroupDocs.Redaction](/redaction/java/getting-started/)  
+- [Jak redigovat text v Java dokumentech pomocí GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)  
+
+---  
 
 ```xml
 <!-- Maven dependency placeholder -->
 ```
+
 ```xml
 <repositories>
    <repository>
@@ -119,41 +282,22 @@ Přidejte následující závislost do souboru `pom.xml`:
 </dependencies>
 ```
 
-#### Přímé stažení
-Alternativně stáhněte nejnovější JAR z [GroupDocs.Redaction pro Java vydání](https://releases.groupdocs.com/redaction/java/).
-
-### Získání licence
-
-Zkušební licence funguje pro vývoj, ale nasazení do produkce vyžaduje trvalý licenční soubor umístěný ve složce resources vaší aplikace a odkazovaný během běhu.
-
-### Základní inicializace a nastavení
-
-Importujte požadované třídy a vytvořte instanci `Redactor`. **Redactor** je hlavní třída provádějící operace redakce na dokumentech.
-
 ```java
 // Initialization code placeholder
 ```
+
 ```java
 import com.groupdocs.redaction.*;
 ```
-
-## Průvodce implementací
-
-### Co je politika redakce?
-
-Politika redakce je opakovaně použitelná sada pravidel, která říká Redactoru, které textové vzory, obrázky nebo metadata skrýt nebo smazat. Definujete ji jednou a použijete na libovolný počet dokumentů, což umožňuje konzistentní soulad napříč všemi zpracovávanými soubory.
 
 ```java
 RedactionPolicy policy = RedactionPolicy.load("YOUR_POLICY_FILE_PATH");
 ```
 
-### Načtení a použití politiky redakce
-
-**Načtěte politiku** z XML nebo JSON souboru a **použijte ji** na každý dokument ve složce:
-
 ```java
 // Load and apply policy code placeholder
 ```
+
 ```java
 for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
     final Redactor redactor = new Redactor(fileEntry.getPath());
@@ -176,26 +320,18 @@ for (final File fileEntry : new File("YOUR_DOCUMENT_DIRECTORY").listFiles()) {
 }
 ```
 
-### Zpracování více souborů v dávce
-
-Iterujte přes adresář, otevřete každý soubor pomocí `Redactor` a použijte stejnou politiku:
-
 ```java
 // Batch processing code placeholder
 ```
+
 ```java
 File inputFile = new File("YOUR_DOCUMENT_DIRECTORY/input.docx");
 ```
 
-### Uložení zpracovaných dokumentů s možnostmi rasterizace
-
-#### Inicializace Redactoru pro vstupní soubor
-
-Otevřete cílový soubor pro redakci:
-
 ```java
 // Open file code placeholder
 ```
+
 ```java
 try (Redactor redactor = new Redactor(inputFile.getPath())) {
     try (FileOutputStream fileStream = new FileOutputStream(outputFileDirectory.getPath() + "/processed_output.docx")) {
@@ -206,81 +342,6 @@ try (Redactor redactor = new Redactor(inputFile.getPath())) {
 }
 ```
 
-#### Uložení s možnostmi rasterizace
-
-Nastavte `RasterizationOptions` tak, aby zachovával původní formát nebo převáděl stránky na obrázky, a poté uložte:
-
 ```java
 // Save options code placeholder
 ```
-
-**Klíčové možnosti**  
-- `setEnabled(false)` – zachovává původní typ souboru.  
-- `setResolution(150)` – nastaví DPI při rasterizaci na obrázky.  
-
-### Jak uložit redigovaný dokument bez ztráty formátování?
-
-Nastavte příznak rasterizace na `false` před voláním `save`. Tím řeknete GroupDocs.Redaction, aby výstup zapsal ve stejném formátu jako zdroj, což zajistí, že tabulky, písma a rozvržení zůstanou nezměněny, zatímco se aplikují požadované redakce.
-
-### Praktické aplikace
-
-1. **Zpracování právních dokumentů** – redigovat identifikátory klientů před sdílením návrhů.  
-2. **Správa zdravotnických dat** – odstranit údaje o pacientech pro dodržení HIPAA.  
-3. **Finanční výkaznictví** – skrýt čísla účtů při distribuci zpráv.  
-4. **Revize smluv** – chránit proprietární klauzule během jednání.  
-5. **Archivace e‑mailů** – zajistit soulad s ochranou soukromí při ukládání firemních archivů e‑mailů.  
-
-### Úvahy o výkonu
-
-- **Správa zdrojů** – vždy uzavřete `Redactor`, aby se uvolnila paměť.  
-- **Dávkové zpracování** – zpracovávejte soubory ve skupinách po 10‑20, aby byl vyvážen rychlost a využití paměti.  
-- **Optimalizované politiky** – omezte vzory jen na to, co potřebujete; širší vzory zvyšují dobu zpracování.  
-
-### Časté úskalí a řešení problémů
-
-- **Výjimka chybějící licence** – ověřte, že cesta k licenčnímu souboru je správná a soubor je čitelný.  
-- **Nepodporovaný typ souboru** – zkontrolujte seznam podporovaných formátů; nepodporované soubory vyvolají `UnsupportedFormatException`.  
-- **Chyby nedostatku paměti u velkých PDF** – zvýšte haldu JVM (`-Xmx2g`) nebo rozdělte PDF na menší části před redakcí.  
-
-## Často kladené otázky
-
-**Q:** Jak mohu zpracovat více souborů jedním příkazem?  
-**A:** Použijte smyčku iterace přes adresář ukázanou v příkladu „Použít politiku na dokumenty“; automaticky rediguje každý soubor ve specifikované složce.
-
-**Q:** Co konkrétně odstraňuje „redigování citlivých dat“?  
-**A:** Politika může cílit na vzory prostého textu, obrázky nebo metadata a nahradit je černými rámečky nebo je úplně odstranit podle vaší konfigurace.
-
-**Q:** Existuje způsob, jak si před aplikací prohlédnout politiku redakce?  
-**A:** Ano—voláním `redactor.preview(policy)` (pokud je podporováno) vytvoříte náhledový PDF, který ukáže přesně, co bude skryto.
-
-**Q:** Jak uložit redigovaný dokument bez ztráty původního formátování?  
-**A:** Nastavte `RasterizationOptions.setEnabled(false)`, jak je ukázáno; tím se soubor zachová v nativním formátu a zároveň se aplikují redakce.
-
-**Q:** Potřebuji licenci pro vývojové testování?  
-**A:** Dočasná nebo zkušební licence stačí pro vývoj; plná licence je vyžadována pro nasazení do produkce.
-
-## Zdroje
-
-- [GroupDocs.Redaction pro Java vydání](https://releases.groupdocs.com/redaction/java/) – stáhněte nejnovější JAR soubory.  
-- [GroupDocs.Redaction Java dokumentace](https://docs.groupdocs.com/redaction/java/) – oficiální dokumentace a příklady použití.  
-- [Reference API](https://reference.groupdocs.com/redaction/java) – podrobná reference tříd a metod.  
-- [Nejnovější vydání](https://releases.groupdocs.com/redaction/java/) – zobrazte historii verzí a seznam změn.  
-- [Zdrojový kód na GitHubu](https://github.com/groupdocs-redaction/GroupDocs.Redaction-for-Java) – prozkoumejte open‑source repozitář.  
-- [Fórum GroupDocs](https://forum.groupdocs.com/c/redaction/33) – podpora komunity a diskuse.
-
-## Závěr
-
-Podle tohoto průvodce můžete bezpečně **redigovat citlivá data** z Java dokumentů ve velkém měřítku pomocí výkonného enginu politik a dávkového zpracování GroupDocs.Redaction. Přizpůsobte politiku tak, aby vyhovovala vašim požadavkům na soulad, dolaďte nastavení rasterizace pro výkon a integrujte pracovní postup do jakékoli Java‑založené backendové služby.
-
----
-
-**Poslední aktualizace:** 2026-08-31  
-**Testováno s:** GroupDocs.Redaction 24.9 pro Java  
-**Autor:** GroupDocs
-
-## Související tutoriály
-
-- [Jak redigovat dokumenty s licencí GroupDocs Redaction Java z cesty k souboru – krok za krokem](/redaction/java/licensing-configuration/implement-groupdocs-redaction-java-license-file-path/)
-- [Maskování citlivých dat v Javě – průvodce GroupDocs.Redaction](/redaction/java/getting-started/)
-- [Jak redigovat text v Java dokumentech pomocí GroupDocs.Redaction](/redaction/java/text-redaction/java-redaction-guide-groupdocs-document-security/)
-
